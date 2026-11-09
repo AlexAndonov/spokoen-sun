@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for this site. Every component reads from them.
+  Light values on :root, warm-dim dark values follow the phone's setting.
+*/
+:root {
+  --bg: #F7EFE7;          /* brand cream */
+  --surface: #F3DFC6;     /* brand peach (the arch) */
+  --text: #2A2522;        /* warm ink */
+  --muted: #6B625B;       /* stone */
+  --accent: #A03A42;      /* logo raspberry: the CTA button ONLY (and the logo itself) */
+  --accent-hover: #85303A;
+  --heading: #B06F6A;     /* brand dusty rose, deepened: h1/h2 only (large text) */
+  --link: #8E4B47;        /* deep dusty rose: links, checks, numbers */
+  --accent-soft: #F2E1DD; /* rose tint: fills only, never text */
+  --on-accent: #FFFFFF;
+  --hairline: rgb(42 37 34 / 0.14);
+  --placeholder: #DFCFB9;      /* warm sand, distinct from bg and surface */
+  --placeholder-edge: #B9A68C;
+  --grain-opacity: 0.35;
+  --header-h: 4rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1E1B19;
+    --surface: #2A2623;
+    --text: #E9E2D8;
+    --muted: #A39A90;
+    --accent: #A03A42;      /* same raspberry in both themes, so the button is always recognisable */
+    --accent-hover: #85303A;
+    --heading: #D9A39E;
+    --link: #D9A39E;
+    --accent-soft: #3A2C2A;
+    --on-accent: #FFFFFF;
+    --hairline: rgb(233 226 216 / 0.14);
+    --placeholder: #4A3D33;    /* warm clay, lifts clearly off the dark bg */
+    --placeholder-edge: #7A6756;
+    --grain-opacity: 0.18;
+    color-scheme: dark;
+  }
+}
+
+/* Only token colors exist; Tailwind's default palette is removed on purpose. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-link: var(--link);
+  --color-heading: var(--heading);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-hairline: var(--hairline);
+  --color-placeholder: var(--placeholder);
+  --color-placeholder-edge: var(--placeholder-edge);
+}
+
+@theme {
+  --font-display: "Literata Variable", Georgia, serif;
+  --font-sans: "Onest Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Sized from the width of the hero column (container query units), so the italic phrase always fits one line. */
+  --text-display: clamp(2rem, 9.5cqi, 4.5rem);
+  --text-display--line-height: 1.06;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Keeps #anchor targets clear of the sticky header, plus some air. */
+    scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem);
+    /* Lets the FAQ accordion animate to its natural height. */
+    interpolate-size: allow-keywords;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 60;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* Brand rose only at large sizes; h3/h4 stay ink so smaller headings keep full contrast. */
+  h1, h2 {
+    color: var(--heading);
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+}
+
+@utility gutter {
+  padding-left: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right, 0px));
+}
+
+@utility soft-italic {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100;
+}
+
+@layer components {
+  /* Quiz step change: a short fade-and-rise, skipped when motion is reduced. */
+  .quiz-step {
+    animation: step-in 220ms ease-out;
+  }
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quiz-step {
+      animation: none;
+    }
+  }
+
+  /* FAQ accordion: smooth open and close where supported, instant elsewhere. */
+  .faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 220ms ease-out, content-visibility 220ms allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+  .faq-icon {
+    transition: rotate 220ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq::details-content,
+    .faq-icon {
+      transition: none;
+    }
+  }
+
+  /* Faint paper grain for image placeholders. */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.35  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  @media (prefers-color-scheme: dark) {
+    .grain::before {
+      mix-blend-mode: screen;
+    }
+  }
+}
+
+/* Scroll reveals (see src/lib/motion.ts). Content is visible by default; script adds .reveal only below the first screen. */
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 500ms ease-out var(--reveal-delay, 0s),
+      transform 500ms ease-out var(--reveal-delay, 0s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

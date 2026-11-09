@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-26T22:05:15.137Z",
+  "title": "Design System: Baby Sleep Consultant Template",
+  "extensions": {
+    "colorMeta": {
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linen",
+        "canonical": "#F6F1EA",
+        "dark": "#1E1B19",
+        "tonalRamp": [
+          "oklch(15% 0.018 78)",
+          "oklch(25% 0.018 78)",
+          "oklch(35% 0.018 78)",
+          "oklch(45% 0.018 78)",
+          "oklch(60% 0.018 78)",
+          "oklch(75% 0.018 78)",
+          "oklch(88% 0.018 78)",
+          "oklch(95% 0.009 78)"
+        ]
+      },
+      "oat": {
+        "role": "neutral",
+        "displayName": "Oat",
+        "canonical": "#ECE4D8",
+        "dark": "#2A2623",
+        "tonalRamp": [
+          "oklch(15% 0.018 78)",
+          "oklch(25% 0.018 78)",
+          "oklch(35% 0.018 78)",
+          "oklch(45% 0.018 78)",
+          "oklch(60% 0.018 78)",
+          "oklch(75% 0.018 78)",
+          "oklch(88% 0.018 78)",
+          "oklch(95% 0.009 78)"
+        ]
+      },
+      "warm-ink": {
+        "role": "text",
+        "displayName": "Warm Ink",
+        "canonical": "#2A2522",
+        "dark": "#E9E2D8",
+        "tonalRamp": [
+          "oklch(15% 0.016 60)",
+          "oklch(25% 0.016 60)",
+          "oklch(35% 0.016 60)",
+          "oklch(45% 0.016 60)",
+          "oklch(60% 0.016 60)",
+          "oklch(75% 0.016 60)",
+          "oklch(88% 0.016 60)",
+          "oklch(95% 0.008 60)"
+        ]
+      },
+      "stone": {
+        "role": "text-secondary",
+        "displayName": "Stone",
+        "canonical": "#6B625B",
+        "dark": "#A39A90",
+        "tonalRamp": [
+          "oklch(15% 0.016 60)",
+          "oklch(25% 0.016 60)",
+          "oklch(35% 0.016 60)",
+          "oklch(45% 0.016 60)",
+          "oklch(60% 0.016 60)",
+          "oklch(75% 0.016 60)",
+          "oklch(88% 0.016 60)",
+          "oklch(95% 0.008 60)"
+        ]
+      },
+      "moss": {
+        "role": "primary",
+        "displayName": "Moss",
+        "canonical": "#4A5A3C",
+        "dark": "#4A5A3C for buttons; links use #A3B38C",
+        "tonalRamp": [
+          "oklch(15% 0.051 131)",
+          "oklch(25% 0.051 131)",
+          "oklch(35% 0.051 131)",
+          "oklch(45% 0.051 131)",
+          "oklch(60% 0.051 131)",
+          "oklch(75% 0.051 131)",
+          "oklch(88% 0.051 131)",
+          "oklch(95% 0.026 131)"
+        ]
+      },
+      "moss-deep": {
+        "role": "primary-hover",
+        "displayName": "Moss Deep",
+        "canonical": "#3C4A30",
+        "dark": "#3C4A30",
+        "tonalRamp": [
+          "oklch(15% 0.051 131)",
+          "oklch(25% 0.051 131)",
+          "oklch(35% 0.051 131)",
+          "oklch(45% 0.051 131)",
+          "oklch(60% 0.051 131)",
+          "oklch(75% 0.051 131)",
+          "oklch(88% 0.051 131)",
+          "oklch(95% 0.026 131)"
+        ]
+      },
+      "sage-mist": {
+        "role": "tint",
+        "displayName": "Sage Mist",
+        "canonical": "#DCE0D2",
+        "dark": "#33382C",
+        "tonalRamp": [
+          "oklch(15% 0.051 131)",
+          "oklch(25% 0.051 131)",
+          "oklch(35% 0.051 131)",
+          "oklch(45% 0.051 131)",
+          "oklch(60% 0.051 131)",
+          "oklch(75% 0.051 131)",
+          "oklch(88% 0.051 131)",
+          "oklch(95% 0.026 131)"
+        ]
+      },
+      "sand": {
+        "role": "placeholder",
+        "displayName": "Sand",
+        "canonical": "#DFCFB9",
+        "dark": "#4A3D33",
+        "tonalRamp": [
+          "oklch(15% 0.035 76)",
+          "oklch(25% 0.035 76)",
+          "oklch(35% 0.035 76)",
+          "oklch(45% 0.035 76)",
+          "oklch(60% 0.035 76)",
+          "oklch(75% 0.035 76)",
+          "oklch(88% 0.035 76)",
+          "oklch(95% 0.017 76)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline with one italic phrase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and quiz-question headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 18px on phones."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Microcopy, captions, benefit lists."
+      },
+      "tag": {
+        "displayName": "Example tag",
+        "purpose": "Marks placeholder content."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Serif for mobile menu links, FAQ questions and short testimonial lines."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Italic serif for the marked example testimonial and recognition lines."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button and call-to-action link labels."
+      },
+      "log-time": {
+        "displayName": "Log time",
+        "purpose": "Timestamps of the sleep log: serif, tabular figures, link colour."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-overlay",
+        "value": "0 12px 24px -16px rgb(0 0 0 / 0.25)",
+        "purpose": "Under the open mobile menu only; marks a floating overlay."
+      }
+    ],
+    "motion": [
+      {
+        "name": "quiz-step",
+        "value": "220ms ease-out, 6px rise and fade",
+        "purpose": "Quiz question change; skipped for reduced motion."
+      },
+      {
+        "name": "faq-open",
+        "value": "220ms ease-out height, icon rotation",
+        "purpose": "FAQ accordion; instant where unsupported."
+      },
+      {
+        "name": "primary-cta",
+        "value": "none",
+        "purpose": "The booking button is never animated or delayed."
+      },
+      {
+        "name": "reveal",
+        "value": "500ms ease-out, 14px rise, stagger 0.08s to 0.14s, once",
+        "purpose": "Scroll reveal below the first screen; never on booking links; observer and CSS, no library."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "48rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one booking action, \"Book a free call\".",
+      "html": "<a class=\"ds-btn\" href=\"#\">Book a free call</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.75rem;border-radius:9999px;background:var(--accent,#4A5A3C);color:#fff;font:600 1.0625rem/1 \"Figtree Variable\", sans-serif;white-space:nowrap;text-decoration:none}.ds-btn:hover{background:var(--accent-hover,#3C4A30)}.ds-btn:focus-visible{outline:2px solid var(--text,#2A2522);outline-offset:3px}"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-service",
+      "description": "One of up to three packages, titled by who it is for.",
+      "html": "<div class=\"ds-card\"><h3>For babies under 6 months</h3><p><strong>Best if</strong> nights feel unpredictable.</p><p class=\"ds-price\">From $000 <span class=\"ds-tag\">Example price</span></p></div>",
+      "css": ".ds-card{background:var(--surface,#ECE4D8);color:var(--text,#2A2522);border-radius:10px;padding:1.5rem;display:grid;gap:1rem;font-family:\"Figtree Variable\", sans-serif}.ds-card h3{font:400 1.5rem/1.25 \"Fraunces Variable\", serif;margin:0}.ds-card p{margin:0}.ds-price{color:var(--muted,#6B625B)}.ds-tag{display:inline-block;border:1px dashed var(--muted,#6B625B);border-radius:6px;padding:.125rem .5rem;font:600 .75rem/1.4 \"Figtree Variable\", sans-serif;letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Example Tag",
+      "kind": "chip",
+      "refersTo": "tag-example",
+      "description": "Marks any invented price, review or credential.",
+      "html": "<span class=\"ds-tag\">Example testimonial</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;border:1px dashed var(--muted,#6B625B);border-radius:6px;padding:.125rem .5rem;color:var(--muted,#6B625B);font:600 .75rem/1.4 \"Figtree Variable\", sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}"
+    },
+    {
+      "name": "Quiz Choice",
+      "kind": "custom",
+      "refersTo": "quiz-option",
+      "description": "Tap-only answer row; selected adds a sage-mist fill.",
+      "html": "<button class=\"ds-opt\">My baby wakes every hour</button>",
+      "css": ".ds-opt{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;width:100%;padding:.75rem 1.25rem;border-radius:10px;border:1px solid var(--hairline,rgb(42 37 34 / .14));background:var(--surface,#ECE4D8);color:var(--text,#2A2522);font:400 1.125rem/1.6 \"Figtree Variable\", sans-serif;text-align:left}.ds-opt:hover{border-color:var(--link,#4A5A3C)}.ds-opt:focus-visible{outline:2px solid var(--link,#4A5A3C);outline-offset:3px}"
+    },
+    {
+      "name": "Photo Placeholder",
+      "kind": "custom",
+      "refersTo": "photo-placeholder",
+      "description": "Example photo block with dashed edge and caption chip.",
+      "html": "<div class=\"ds-photo\"><span class=\"ds-cap\"><strong>Example photo</strong><br>Consultant at home, natural light</span></div>",
+      "css": ".ds-photo{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/5;max-width:16rem;border:1px dashed var(--placeholder-edge,#B9A68C);border-radius:10px;background:var(--placeholder,#DFCFB9)}.ds-cap{margin:.75rem;padding:.375rem .625rem;border-radius:6px;background:var(--bg,#F6F1EA);color:var(--muted,#6B625B);font:400 .8125rem/1.35 \"Figtree Variable\", sans-serif}.ds-cap strong{color:var(--text,#2A2522);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Sleep Log Row",
+      "kind": "custom",
+      "description": "The site signature: one timestamped line of the sleep log.",
+      "html": "<div class=\"ds-log\"><time>9:50<span>pm</span></time><p>They only fall asleep in your arms, and the move to the crib wakes them every time.</p></div>",
+      "css": ".ds-log{display:grid;grid-template-columns:5.25rem 1fr;gap:0 1rem;align-items:baseline;border-top:1px solid var(--hairline,rgb(42 37 34 / .14));padding:1.25rem 0;color:var(--text,#2A2522)}.ds-log time{font:400 1.5rem/1 \"Fraunces Variable\", serif;color:var(--link,#4A5A3C);font-variant-numeric:tabular-nums}.ds-log time span{margin-left:.25rem;font:600 .8125rem/1 \"Figtree Variable\", sans-serif;letter-spacing:.04em;color:var(--muted,#6B625B)}.ds-log p{margin:0;font:400 1.1875rem/1.375 \"Fraunces Variable\", serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Hour",
+    "overview": "The site is the quiet hour between night wakings: nothing shouts, nothing blinks, and the page leaves room to breathe. It is aimed at exhausted parents on a phone at night, so every choice lowers effort and noise. Linen and oat grounds, one moss-olive accent, a soft serif for voice and a clean sans for reading, in light and warm-dim dark themes of equal polish.",
+    "keyCharacteristics": [
+      "One accent colour (moss-olive) on warm neutral grounds, in light and warm-dim dark",
+      "Soft Fraunces headings with Figtree body at 18px on phones",
+      "Flat, hairline-divided surfaces; one soft shadow reserved for the mobile menu overlay",
+      "The pill shape belongs to the primary booking button only",
+      "Every invented price, review, credential and photo wears a visible example marker",
+      "Motion is a short fade-and-rise or a smooth accordion; the booking button never moves",
+      "A sleep log (timestamps in front of real situations) carries the recognition moment"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Moss is the only hue that is not a neutral. No second accent, no tint of it used as text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Both Themes Rule",
+        "body": "The theme follows the visitor's system setting with no toggle. Light is the daytime phone default and must be as finished as dark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marked Example Rule",
+        "body": "Any placeholder block must read as a deliberate example: sand fill, dashed edge, photo icon, grain and a label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Soft Serif Rule",
+        "body": "Headings are Fraunces at the soft variation, weight 400, balanced wrapping and slight negative tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-Not-Shadow Rule",
+        "body": "Separate with a 1px hairline or a tonal step. A shadow appears only when something genuinely floats over the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Signature Rule",
+        "body": "The sleep log is the site's only ownable device. Everything else stays quiet so it can be seen.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep moss as the only accent and white text on it (7.45:1).",
+      "Do verify every change in both themes at 390px and 1440px.",
+      "Do mark every placeholder price, review, credential and photo with the example tag or the example-photo block.",
+      "Do keep the pill shape for the primary booking button only.",
+      "Do use a hairline or a tonal step to separate things; save shadows for overlays.",
+      "Do respect prefers-reduced-motion: motion is a short fade-and-rise, nothing loops.",
+      "Do keep the sleep log as the single signature device; do not add a second one.",
+      "Do write benefits as short, scannable lines with a semibold lead and a check mark; the explanation lives on the service page. A benefit is a relief for the parent, never a promise about the baby."
+    ],
+    "donts": [
+      "Don't add pastel clouds, plush animals, baby-blue or any nursery cliché.",
+      "Don't use a centred symmetric hero stack, a purple-to-blue gradient, stock smiling models, a generic three-icon feature grid or Inter-everywhere.",
+      "Don't use sand, sand edge or sage mist for text, or the dim moss for links on the dark ground.",
+      "Don't animate, delay or move the primary booking button.",
+      "Don't let the quiz, the guide and the booking button compete in one viewport.",
+      "Don't put a small uppercase tracked label above a heading, or a coloured left border on a callout, quote or message. Use the heading, a hairline top rule or a sage-mist block."
+    ]
+  }
+}
