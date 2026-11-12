@@ -85,7 +85,7 @@ export function Quiz() {
                     aria-pressed={selected}
                     onClick={() => choose(option.id)}
                     className={`flex min-h-14 w-full items-center justify-between gap-4 rounded-md border px-5 py-3 text-left text-body text-ink hover:border-link ${
-                      selected ? 'border-link bg-accent-soft' : 'border-hairline bg-surface'
+                      selected ? 'border-link bg-accent-soft' : 'border-hairline bg-card'
                     }`}
                   >
                     {option.label}
@@ -127,7 +127,7 @@ function Result({ answers, headingRef, onRestart }: ResultProps) {
   return (
     <div className="flex flex-col gap-8">
       {/* Only the card animates in; the booking button below is never animated. */}
-      <div className="quiz-step flex flex-col gap-4 rounded-md bg-surface p-6 md:p-8">
+      <div className="quiz-step flex flex-col gap-4 rounded-md border border-hairline bg-card p-6 md:p-8">
         <h2 ref={headingRef} tabIndex={-1} className="text-h3 focus:outline-none">
           {service.audience}
         </h2>

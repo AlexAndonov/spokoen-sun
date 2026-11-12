@@ -41,7 +41,7 @@ export function Book({ sectionRef }: { sectionRef?: RefObject<HTMLElement | null
               <label
                 key={o.value}
                 htmlFor={`${id}-${o.value}`}
-                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-hairline bg-bg px-4 py-2 has-checked:border-link has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-hairline bg-card px-4 py-2 has-checked:border-link has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
               >
                 <input
                   id={`${id}-${o.value}`}
@@ -60,7 +60,7 @@ export function Book({ sectionRef }: { sectionRef?: RefObject<HTMLElement | null
 
         <div className="flex min-w-0 flex-col gap-3 md:col-span-7">
           {/* Replace with the client's Cal.com, Calendly or Acuity embed, prefilled with `choice`. */}
-          <div className="grid min-h-96 w-full place-items-center rounded-md border border-dashed border-placeholder-edge bg-bg p-6 text-center md:min-h-[32rem]">
+          <div className="grid min-h-96 w-full place-items-center rounded-md border border-dashed border-placeholder-edge bg-card p-6 text-center md:min-h-[32rem]">
             <div className="flex max-w-[24em] flex-col items-center gap-3">
               <ExampleTag>Място за календара</ExampleTag>
               <p className="text-muted">

@@ -6,25 +6,26 @@
 */
 :root {
   --bg: #F7EFE7;          /* brand cream */
-  --surface: #F3DFC6;     /* brand peach (the arch) */
+  --surface: #F1E7DB;     /* soft warm sand: alternate section bands, footer */
+  --card: #FFFCF8;        /* warm near-white: cards and panels, with a hairline border */
   --text: #2A2522;        /* warm ink */
   --muted: #6B625B;       /* stone */
-  --accent: #A03A42;      /* logo raspberry: the CTA button ONLY (and the logo itself) */
-  --accent-hover: #85303A;
-  --heading: #B06F6A;     /* brand dusty rose, deepened: h1/h2 only (large text) */
-  --link: #8E4B47;        /* deep dusty rose: links, checks, numbers */
-  --accent-soft: #F2E1DD; /* rose tint: fills only, never text */
+  --accent: #435E4C;      /* eucalyptus green: buttons */
+  --accent-hover: #364D3E;
+  --heading: #2A2522;     /* warm ink, same as body text */
+  --link: #435E4C;        /* eucalyptus green: links, checks, numbers */
+  --accent-soft: #D8E2DA; /* eucalyptus mist: fills only, never text */
   --on-accent: #FFFFFF;
   --hairline: rgb(42 37 34 / 0.14);
   --placeholder: #DFCFB9;      /* warm sand, distinct from bg and surface */
   --placeholder-edge: #B9A68C;
   --grain-opacity: 0.35;
-  --header-h: 4rem;
+  --header-h: 5rem;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --header-h: 5rem;
+    --header-h: 6.5rem;
   }
 }
 
@@ -32,13 +33,14 @@
   :root {
     --bg: #1E1B19;
     --surface: #2A2623;
+    --card: #2A2623;
     --text: #E9E2D8;
     --muted: #A39A90;
-    --accent: #A03A42;      /* same raspberry in both themes, so the button is always recognisable */
-    --accent-hover: #85303A;
-    --heading: #D9A39E;
-    --link: #D9A39E;
-    --accent-soft: #3A2C2A;
+    --accent: #435E4C;      /* same green button in both themes */
+    --accent-hover: #364D3E;
+    --heading: #E9E2D8;
+    --link: #9DB8A5;        /* light eucalyptus: the button green is too dim for text on the dark page */
+    --accent-soft: #2E3831;
     --on-accent: #FFFFFF;
     --hairline: rgb(233 226 216 / 0.14);
     --placeholder: #4A3D33;    /* warm clay, lifts clearly off the dark bg */
@@ -53,6 +55,7 @@
   --color-*: initial;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-card: var(--card);
   --color-ink: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);

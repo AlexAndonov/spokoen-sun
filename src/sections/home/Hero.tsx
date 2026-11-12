@@ -10,7 +10,7 @@ export function Hero({ ctaRef }: { ctaRef: RefObject<HTMLDivElement | null> }) {
       <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-12">
         <div className="flex min-w-0 flex-col items-start gap-6 [container-type:inline-size] md:col-span-7 md:pb-6">
           <h1 id="hero-title" className="text-display text-heading">
-            {hero.headline} <span className="soft-italic block">{hero.headlineEmphasis}</span>
+            {hero.headline} <span className="block">{hero.headlineEmphasis}</span>
           </h1>
           <p className="max-w-[34em] text-body">{hero.lead}</p>
           <div ref={ctaRef} className="flex flex-col items-start gap-3">

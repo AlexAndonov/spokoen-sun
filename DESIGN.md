@@ -147,12 +147,10 @@ Rejected, confirmed by the brief: pastel clouds, plush animals and baby-blue nur
 A warm neutral pair carries the page and one muted green carries every action.
 
 ### Brand palette (Nov 2026, from the client's posts; hex values approximate until the client confirms them)
-- **Logo Raspberry** (`#A03A42`, hover `#85303A`, same in both themes): the exact "Spokoen" colour from the logo, used as the CTA button fill and nothing else on the page besides the logo itself. White text on it is 6.6:1. It is the most saturated colour on the site so it reads as "the button" even in peripheral vision.
-- **Logo colours** (traced from the client's PNG, Nov 2026): raspberry `#A03A42`, mustard "sun" `#B97D0B`, drawing brown `#5E290E`, name burgundy `#3C0409`. Logo files live in `public/brand/`.
-- **Dusty Rose** (`#B06F6A`, dark `#D9A39E`): h1 and h2 only (3.5:1 on cream, large text). h3/h4 stay warm ink.
-- **Deep Rose** (`#8E4B47`, dark `#D9A39E`): links, check marks, numbers, quiz progress and selected borders (5.7:1 on cream, 5.0:1 on peach).
-- **Rose Tint** (`#F2E1DD`, dark `#3A2C2A`): selected fills and the success panel, never text.
-- **Cream** (`#F7EFE7`) page and **Peach** (`#F3DFC6`) surfaces replace linen and oat.
+- **Buttons, links and text (Nov 12 2026, client's call):** the rose/raspberry experiment was reverted. Buttons are eucalyptus green `#435E4C` (hover `#364D3E`), links/checks/numbers the same green (dark theme: `#9DB8A5`), all headings warm ink, selected fills `#D8E2DA` (dark `#2E3831`). This is deliberately a touch cooler than the template's moss `#4A5A3C`, which another client already uses. Rose stays only inside the logo.
+- **Logo colours** (traced from the client's PNG, Nov 2026): raspberry `#A03A42`, mustard "sun" `#B97D0B`, drawing brown `#5E290E`, name burgundy `#3C0409`. Logo files live in `public/brand/`. The header uses `logo-circle.svg` (the original round logo without the name underneath).
+- **Cream** (`#F7EFE7`) page. Alternate section bands and the footer use **Soft Sand** (`#F1E7DB`); the earlier peach `#F3DFC6` was dropped (client found it heavy).
+- **Card** (`#FFFCF8`, dark `#2A2623`) with a hairline border: service cards, the free-guide panel, quiz options and result, booking choices. Cards never use the section-band colour.
 - **Mustard** (`#F6C95A`, the stars in the client's posts): not used yet; small decoration only if ever, never text or controls.
 
 ### Neutral

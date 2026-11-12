@@ -28,7 +28,7 @@ export function FreeGuide() {
   return (
     <section id="narachnik" aria-labelledby="free-guide-title" className="border-t border-hairline">
       <div className="gutter mx-auto py-16 md:py-24 max-w-6xl">
-        <div className="grid gap-10 rounded-md bg-surface p-6 md:grid-cols-12 md:gap-12 md:p-12">
+        <div className="grid gap-10 rounded-md border border-hairline bg-card p-6 md:grid-cols-12 md:gap-12 md:p-12">
           <div className="hidden md:col-span-4 md:block">
             <PhotoPlaceholder alt="Корица на безплатния наръчник за лягане" caption="Корица на наръчника" className="aspect-[3/4]" />
           </div>
@@ -71,7 +71,7 @@ export function FreeGuide() {
                     onChange={(e) => setEmail(e.target.value)}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={`${error ? `${id}-error ` : ''}${id}-consent`}
-                    className="min-h-12 min-w-0 flex-1 rounded-sm border border-muted bg-bg px-4 text-body text-ink placeholder:text-muted"
+                    className="min-h-12 min-w-0 flex-1 rounded-sm border border-muted bg-card px-4 text-body text-ink placeholder:text-muted"
                     placeholder="ime@primer.bg"
                   />
                   {/* Tertiary action: outlined, so it never competes with "Book a free call". */}

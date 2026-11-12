@@ -29,14 +29,10 @@ export function Header() {
         <Link
           to="/"
           aria-label={`${site.brandName} — начало`}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2.5 no-underline md:gap-3"
+          className="inline-flex min-h-11 shrink-0 items-center no-underline"
         >
-          {/* Round mark (drawing only, lines thickened for small sizes) beside the wordmark. Light wordmark on dark screens. */}
-          <img src="/brand/logo-mark.svg" alt="" width={732} height={732} className="size-11 md:size-14" />
-          <picture>
-            <source srcSet="/brand/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/brand/logo-wordmark.svg" alt="" width={575} height={152} className="h-8 w-auto md:h-10" />
-          </picture>
+          {/* The client's original round logo (drawing + "Spokoen sun"), without the name underneath. Cream disc works on both themes. */}
+          <img src="/brand/logo-circle.svg" alt="" width={892} height={892} className="size-18 md:size-24" />
         </Link>
 
         <nav aria-label="Основно меню" className="hidden md:block">

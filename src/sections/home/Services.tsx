@@ -34,7 +34,7 @@ export function Services() {
 
         <ul className="grid gap-6 md:grid-cols-3">
           {services.slice(0, 3).map((s) => (
-            <li key={s.slug} className="flex flex-col gap-5 rounded-md bg-surface p-6 md:p-7">
+            <li key={s.slug} className="flex flex-col gap-5 rounded-md border border-hairline bg-card p-6 md:p-7">
               <h3 className="text-h3">{s.audience}</h3>
               <p>
                 <strong className="font-semibold">Подходящо, ако</strong> {s.bestIf}
