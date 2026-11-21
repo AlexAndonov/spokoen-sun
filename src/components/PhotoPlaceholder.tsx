@@ -1,9 +1,6 @@
 type PhotoPlaceholderProps = {
-  /** Describes the photo that will replace this block. */
   alt: string
-  /** Short note on what the real photo should show. */
   caption: string
-  /** Aspect ratio classes, e.g. "aspect-[4/5]". */
   className?: string
 }
 

@@ -1,9 +1,5 @@
 import { useEffect, useState, type ReactNode, type RefObject } from 'react'
 
-/**
-  The mobile booking bar shows once the first button has scrolled under the header,
-  and hides again when the final call to action comes into view.
-*/
 export function useStickyBar(heroCta: RefObject<HTMLElement | null>, finalCta: RefObject<HTMLElement | null>) {
   const [show, setShow] = useState(false)
 
@@ -33,7 +29,6 @@ export function useStickyBar(heroCta: RefObject<HTMLElement | null>, finalCta: R
   return show
 }
 
-/** Mobile only. Shown and hidden instantly: the primary CTA is never animated. */
 export function StickyBar({ show, children }: { show: boolean; children: ReactNode }) {
   return (
     <div

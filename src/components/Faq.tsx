@@ -1,6 +1,5 @@
 import type { FaqItem } from '../content/site'
 
-/** Native <details> accordion: works without JavaScript and with the keyboard. */
 export function Faq({ items }: { items: FaqItem[] }) {
   return (
     <div className="border-t border-hairline">

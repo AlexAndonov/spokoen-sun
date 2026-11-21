@@ -1,7 +1,6 @@
 import { exampleTestimonial, features } from '../content/site'
 import { ExampleTag } from './ExampleTag'
 
-/** Marked placeholder for a real quote. Hidden when `features.testimonials` is off. */
 export function ExampleTestimonial({ className = '' }: { className?: string }) {
   if (!features.testimonials) return null
   return (

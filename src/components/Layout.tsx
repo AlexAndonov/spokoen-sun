@@ -4,7 +4,6 @@ import { Header } from './Header'
 import { Footer } from './Footer'
 import { initMotion } from '../lib/motion'
 
-/** Scrolls to the #section in the URL, or to the top on a new page. */
 function ScrollManager() {
   const { pathname, hash, key } = useLocation()
 
@@ -23,7 +22,6 @@ function ScrollManager() {
   return null
 }
 
-/** Sets up the quiet scroll reveals for the current page. Runs before paint, so nothing flashes. */
 function Motion() {
   const { pathname } = useLocation()
   useLayoutEffect(() => initMotion(), [pathname])

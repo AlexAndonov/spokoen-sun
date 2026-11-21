@@ -1,23 +1,19 @@
 @import "tailwindcss";
 
-/*
-  Design tokens for this site. Every component reads from them.
-  Light values on :root, warm-dim dark values follow the phone's setting.
-*/
 :root {
-  --bg: #F7EFE7;          /* brand cream */
-  --surface: #F1E7DB;     /* soft warm sand: alternate section bands, footer */
-  --card: #FFFCF8;        /* warm near-white: cards and panels, with a hairline border */
-  --text: #2A2522;        /* warm ink */
-  --muted: #6B625B;       /* stone */
-  --accent: #435E4C;      /* eucalyptus green: buttons */
+  --bg: #F7EFE7;
+  --surface: #F1E7DB;
+  --card: #FFFCF8;
+  --text: #2A2522;
+  --muted: #6B625B;
+  --accent: #4A6753;
   --accent-hover: #364D3E;
-  --heading: #2A2522;     /* warm ink, same as body text */
-  --link: #435E4C;        /* eucalyptus green: links, checks, numbers */
-  --accent-soft: #D8E2DA; /* eucalyptus mist: fills only, never text */
+  --heading: #2A2522;
+  --link: #435E4C;
+  --accent-soft: #D8E2DA;
   --on-accent: #FFFFFF;
   --hairline: rgb(42 37 34 / 0.14);
-  --placeholder: #DFCFB9;      /* warm sand, distinct from bg and surface */
+  --placeholder: #DFCFB9;
   --placeholder-edge: #B9A68C;
   --grain-opacity: 0.35;
   --header-h: 5rem;
@@ -36,21 +32,20 @@
     --card: #2A2623;
     --text: #E9E2D8;
     --muted: #A39A90;
-    --accent: #435E4C;      /* same green button in both themes */
+    --accent: #4A6753;
     --accent-hover: #364D3E;
     --heading: #E9E2D8;
-    --link: #9DB8A5;        /* light eucalyptus: the button green is too dim for text on the dark page */
+    --link: #9DB8A5;
     --accent-soft: #2E3831;
     --on-accent: #FFFFFF;
     --hairline: rgb(233 226 216 / 0.14);
-    --placeholder: #4A3D33;    /* warm clay, lifts clearly off the dark bg */
+    --placeholder: #4A3D33;
     --placeholder-edge: #7A6756;
     --grain-opacity: 0.18;
     color-scheme: dark;
   }
 }
 
-/* Only token colors exist; Tailwind's default palette is removed on purpose. */
 @theme inline {
   --color-*: initial;
   --color-bg: var(--bg);
@@ -76,7 +71,6 @@
   --radius-sm: 6px;
   --radius-md: 10px;
 
-  /* Sized from the width of the hero column (container query units), so the italic phrase always fits one line. */
   --text-display: clamp(2rem, 9.5cqi, 4.5rem);
   --text-display--line-height: 1.06;
   --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
@@ -96,9 +90,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    /* Keeps #anchor targets clear of the sticky header, plus some air. */
     scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem);
-    /* Lets the FAQ accordion animate to its natural height. */
     interpolate-size: allow-keywords;
   }
   body {
@@ -116,7 +108,6 @@
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
-  /* Brand rose only at large sizes; h3/h4 stay ink so smaller headings keep full contrast. */
   h1, h2 {
     color: var(--heading);
   }
@@ -148,23 +139,62 @@
 }
 
 @layer components {
-  /* Quiz step change: a short fade-and-rise, skipped when motion is reduced. */
-  .quiz-step {
-    animation: step-in 220ms ease-out;
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   }
-  @keyframes step-in {
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 90s) linear infinite;
+  }
+  .marquee-group {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .marquee:has(:focus-visible) .marquee-track,
+  .marquee[data-paused] .marquee-track {
+    animation-play-state: paused;
+  }
+  .review-dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+  .review-dialog[open] {
+    animation: dialog-in 180ms ease-out;
+  }
+  @keyframes dialog-in {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .quiz-step {
+    .marquee {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      mask-image: none;
+      padding-inline: clamp(1rem, 4vw, 2.5rem);
+    }
+    .marquee-track,
+    .review-dialog[open] {
       animation: none;
+    }
+    .marquee-group > li {
+      scroll-snap-align: start;
+    }
+    .marquee-copy,
+    .marquee-toggle {
+      display: none;
     }
   }
 
-  /* FAQ accordion: smooth open and close where supported, instant elsewhere. */
   .faq::details-content {
     block-size: 0;
     overflow: hidden;
@@ -183,7 +213,6 @@
     }
   }
 
-  /* Faint paper grain for image placeholders. */
   .grain::before {
     content: "";
     position: absolute;
@@ -200,7 +229,6 @@
   }
 }
 
-/* Scroll reveals (see src/lib/motion.ts). Content is visible by default; script adds .reveal only below the first screen. */
 @layer components {
   .reveal {
     opacity: 0;

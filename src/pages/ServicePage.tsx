@@ -12,7 +12,6 @@ import { NotFound } from './NotFound'
 export function ServicePage() {
   const service = getService(useParams().slug)
   if (!service) return <NotFound />
-  // Keyed so moving between services resets the sticky bar state.
   return <ServiceDetail key={service.slug} service={service} />
 }
 
@@ -157,7 +156,6 @@ function PriceLine({ service }: { service: Service }) {
   )
 }
 
-/** Heading on the left, content on the right on desktop; stacked on mobile. */
 function SplitSection({ id, title, tag, children }: { id: string; title: string; tag?: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-hairline">

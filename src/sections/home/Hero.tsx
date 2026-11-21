@@ -1,26 +1,24 @@
-import type { RefObject } from 'react'
 import { hero, site } from '../../content/site'
-import { BookButton, QuizLink } from '../../components/Cta'
+import { BookButton } from '../../components/Cta'
 import { ExampleTag } from '../../components/ExampleTag'
 import { PhotoPlaceholder } from '../../components/PhotoPlaceholder'
 
-export function Hero({ ctaRef }: { ctaRef: RefObject<HTMLDivElement | null> }) {
+export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="gutter mx-auto max-w-6xl pt-8 pb-16 md:pt-16 md:pb-24">
-      <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-12">
-        <div className="flex min-w-0 flex-col items-start gap-6 [container-type:inline-size] md:col-span-7 md:pb-6">
+      <div className="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
+        <div className="flex min-w-0 flex-col items-start gap-6 [container-type:inline-size] md:col-span-7">
           <h1 id="hero-title" className="text-display text-heading">
             {hero.headline} <span className="block">{hero.headlineEmphasis}</span>
           </h1>
           <p className="max-w-[34em] text-body">{hero.lead}</p>
-          <div ref={ctaRef} className="flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-3">
             <BookButton placement="hero" />
             <p className="text-small text-muted">{hero.reassurance}</p>
           </div>
-          <QuizLink className="mt-2" />
         </div>
 
-        <figure className="flex flex-col gap-3 md:col-span-5">
+        <figure className="flex w-full flex-col gap-3 md:col-span-5 md:max-w-[min(100%,calc((100svh-var(--header-h)-12rem)*0.8),22rem)] md:justify-self-end">
           <PhotoPlaceholder
             alt={`Портрет на ${site.consultantName}`}
             caption="Консултантът у дома, естествена светлина"

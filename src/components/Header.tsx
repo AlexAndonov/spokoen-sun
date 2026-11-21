@@ -6,11 +6,8 @@ import { BookButton } from './Cta'
 export function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  // On a service page, the header button preselects that service too.
   const service = getService(useMatch('/uslugi/:slug')?.params.slug)
-  // The home page and service pages show a bottom booking bar on phones instead of a header button.
-  const isHome = useMatch('/') !== null
-  const hasBar = service !== undefined || isHome
+  const hasBar = service !== undefined
 
   useEffect(() => setOpen(false), [location])
 
@@ -31,7 +28,6 @@ export function Header() {
           aria-label={`${site.brandName} — начало`}
           className="inline-flex min-h-11 shrink-0 items-center no-underline"
         >
-          {/* The client's original round logo (drawing + "Spokoen sun"), without the name underneath. Cream disc works on both themes. */}
           <img src="/brand/logo-circle.svg" alt="" width={892} height={892} className="size-18 md:size-24" />
         </Link>
 
@@ -48,7 +44,6 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1">
-          {/* Where a bottom booking bar exists, phones get that instead. */}
           <BookButton placement="header" size="sm" service={service?.slug} className={hasBar ? 'max-md:hidden' : ''} />
           <button
             type="button"
@@ -70,7 +65,6 @@ export function Header() {
       </div>
 
       {open && (
-        // Overlays the page instead of pushing it down, so closing it never shifts an anchor target.
         <nav
           id="mobile-nav"
           aria-label="Основно меню"

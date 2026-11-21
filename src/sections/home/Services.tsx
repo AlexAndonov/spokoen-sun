@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 import { formatPrice, services, type Benefit } from '../../content/site'
 import { ExampleTag } from '../../components/ExampleTag'
 
-/** Short on purpose: the eye should get the point in a second. The bold lead is the scan anchor. */
 function Benefits({ items }: { items: Benefit[] }) {
   return (
     <ul className="flex flex-col gap-3 text-[1.0625rem] leading-snug">
@@ -20,7 +19,6 @@ function Benefits({ items }: { items: Benefit[] }) {
   )
 }
 
-/** Reads the same `services` list as the service pages. The brief allows at most 3. */
 export function Services() {
   return (
     <section id="uslugi" aria-labelledby="services-title" className="border-t border-hairline">
@@ -62,14 +60,9 @@ export function Services() {
 
         <div className="flex flex-col text-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
           <p>Не знаете кой е за вас?</p>
-          <div className="flex flex-wrap gap-x-6">
-            <Link to="/#razgovor" className="inline-flex min-h-11 items-center">
-              Започнете с безплатен разговор
-            </Link>
-            <Link to="/vaprosnik" className="inline-flex min-h-11 items-center">
-              Отговорете на 4 кратки въпроса
-            </Link>
-          </div>
+          <Link to="/#razgovor" className="inline-flex min-h-11 items-center">
+            Започнете с безплатен разговор
+          </Link>
         </div>
       </div>
     </section>
