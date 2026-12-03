@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #F7EFE7;
-  --surface: #F1E7DB;
-  --card: #FFFCF8;
+  --bg: #FCF9F5;
+  --surface: #F4ECE1;
+  --card: #FFFFFF;
   --text: #2A2522;
   --muted: #6B625B;
   --accent: #4A6753;

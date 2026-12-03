@@ -4,7 +4,7 @@ import { ExampleTag } from './ExampleTag'
 
 export function Footer() {
   return (
-    <footer className="border-t border-hairline bg-surface">
+    <footer className="border-t border-hairline bg-bg">
       <div className="gutter mx-auto grid max-w-6xl gap-10 py-12 md:grid-cols-[1.6fr_1fr_1fr] md:py-16">
         <div className="flex max-w-sm flex-col gap-4">
           <picture>

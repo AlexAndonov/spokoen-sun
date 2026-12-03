@@ -20,6 +20,7 @@ export const hero = {
 
 export const navLinks = [
   { label: 'За мен', href: '/#za-men' },
+  { label: 'Как работя', href: '/#kak-rabotya' },
   { label: 'Услуги', href: '/#uslugi' },
   { label: 'Отзиви', href: '/#otzivi' },
 ]
