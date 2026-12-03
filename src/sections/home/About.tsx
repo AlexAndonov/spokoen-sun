@@ -5,6 +5,7 @@ import { Photo } from '../../components/Photo'
 type Certificate = (typeof about.certificates)[number]
 
 const [story, ...beliefs] = about.parts
+const [certificate, certificateEn] = about.certificates
 
 function Part({ part }: { part: (typeof about.parts)[number] }) {
   return (
@@ -91,25 +92,27 @@ export function About() {
             <Part part={story} />
           </div>
 
-          {beliefs.map((part, i) => (
-            <div key={part.title} className={`min-w-0 md:row-start-3 md:pt-6 ${i === 0 ? 'md:col-span-5' : 'md:col-span-7'}`}>
-              <Part part={part} />
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-5 border-t border-hairline pt-8">
-          <h3 className="text-h3">{about.certificatesTitle}</h3>
-          <ul className="grid max-w-xl grid-cols-2 gap-4 md:gap-6">
-            {about.certificates.map((c) => (
-              <li key={c.src}>
-                <button type="button" onClick={() => setOpen(c)} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
-                  <Photo src={c.src} alt={c.alt} caption="Сертификат" className="aspect-[1358/960] transition-opacity hover:opacity-90" />
-                  <span className="sr-only"> (увеличи)</span>
-                </button>
-              </li>
+          <div className="flex min-w-0 flex-col gap-6 md:col-span-6 md:row-start-3 md:pt-6">
+            {beliefs.map((part) => (
+              <Part key={part.title} part={part} />
             ))}
-          </ul>
+          </div>
+
+          <div className="flex min-w-0 flex-col items-start gap-4 pt-3 md:col-span-6 md:row-start-3 md:pt-9">
+            <h3 className="text-h3 font-bold">{about.certificatesTitle}</h3>
+            <button type="button" onClick={() => setOpen(certificate)} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
+              <Photo src={certificate.src} alt={certificate.alt} caption="Сертификат" className="aspect-[1358/960] transition-opacity hover:opacity-90" />
+              <span className="sr-only"> (увеличи)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(certificateEn)}
+              aria-haspopup="dialog"
+              className="inline-flex min-h-11 items-center text-small font-semibold text-link hover:underline"
+            >
+              Виж на английски
+            </button>
+          </div>
         </div>
       </div>
 

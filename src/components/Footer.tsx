@@ -31,11 +31,16 @@ export function Footer() {
           <p className="py-3 text-small text-ink select-all">{site.email}</p>
           <a
             href={site.instagramUrl}
-            className="inline-flex min-h-11 items-center text-small text-ink"
+            className="-ml-2.5 inline-grid size-11 place-items-center text-ink hover:text-link"
             target="_blank"
             rel="noreferrer"
+            aria-label="Instagram (отваря се в нов раздел)"
           >
-            Instagram
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
           </a>
           <ExampleTag>Примерни данни за контакт</ExampleTag>
         </div>

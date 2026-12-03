@@ -249,3 +249,17 @@
     }
   }
 }
+
+@layer components {
+  .book { border-radius: 10px; overflow: hidden; border: 1px solid var(--placeholder-edge); color: var(--text); }
+  .book-page { background: var(--card); }
+  .book-page svg { color: #5D290E; }
+  @media (min-width: 40rem) {
+    .book-page:nth-child(odd) { background: linear-gradient(90deg, var(--card) 82%, var(--surface)); border-right: 1px solid var(--placeholder-edge); }
+    .book-page:nth-child(even) { background: linear-gradient(270deg, var(--card) 82%, var(--surface)); }
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .book-page:nth-child(n+3) { border-top: 1px solid var(--placeholder-edge); } }
+  @media (max-width: 39.99rem) { .book-page + .book-page { border-top: 1px solid var(--placeholder-edge); } }
+  @media (min-width: 64rem) { .book-page:nth-child(2) { border-right: 1px solid var(--placeholder-edge); } }
+  @media (prefers-color-scheme: dark) { .book-page svg { color: #E9C9A4; } .book-page svg [fill^="#"] { fill-opacity: .25; } }
+}

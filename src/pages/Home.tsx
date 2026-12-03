@@ -1,5 +1,6 @@
 import { Hero } from '../sections/home/Hero'
 import { About } from '../sections/home/About'
+import { HowIWork } from '../sections/home/HowIWork'
 import { Services } from '../sections/home/Services'
 import { Testimonials } from '../sections/home/Testimonials'
 
@@ -8,6 +9,7 @@ export function Home() {
     <>
       <Hero />
       <About />
+      <HowIWork />
       <Services />
       <Testimonials />
     </>

@@ -3,7 +3,7 @@ export const site = {
   consultantName: 'Радостина Нешевска',
   credential: 'Сертифициран консултант по детски сън',
   email: 'zdravei@vashetoime.bg',
-  instagramUrl: 'https://www.instagram.com/',
+  instagramUrl: 'https://www.instagram.com/spokoen.sun',
 }
 
 export function formatPrice(amount: number): string {
@@ -316,5 +316,15 @@ export const about = {
       src: '/about/certificate-en.jpg',
       alt: 'Certificate of completion, Sleep Consultant Certification Program, Radostina Kirilova Neshevska, University of Sleep and Parenting, 08.08.2025',
     },
+  ],
+}
+
+export const howIWork = {
+  title: 'Как работя',
+  steps: [
+    { title: 'Подходящи условия за сън:', text: 'активно време, спокойно време и последователен ритуал.' },
+    { title: 'Режим,', text: 'съобразен с индивидуалните нужди на детето.' },
+    { title: 'Премахване на асоциацията за заспиване.', text: '' },
+    { title: 'Метод за самостоятелно заспиване,', text: 'подходящ именно за вашето дете.' },
   ],
 }

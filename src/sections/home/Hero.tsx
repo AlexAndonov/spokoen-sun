@@ -1,6 +1,5 @@
 import { hero, site } from '../../content/site'
 import { BookButton } from '../../components/Cta'
-import { ExampleTag } from '../../components/ExampleTag'
 import { PhotoPlaceholder } from '../../components/PhotoPlaceholder'
 
 export function Hero() {
@@ -28,7 +27,6 @@ export function Hero() {
             <span>
               <span className="font-semibold text-ink">{site.consultantName}</span> · {site.credential}
             </span>
-            <ExampleTag>Примерна квалификация</ExampleTag>
           </figcaption>
         </figure>
       </div>
