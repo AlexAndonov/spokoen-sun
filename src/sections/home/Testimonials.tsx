@@ -92,7 +92,7 @@ export function Testimonials() {
   if (!features.testimonials) return null
 
   return (
-    <section id="otzivi" aria-labelledby="testimonials-title" className="border-t border-hairline py-16 md:py-24">
+    <section id="otzivi" aria-labelledby="testimonials-title" className="border-t border-hairline bg-surface py-16 md:py-24">
       <div className="gutter mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4">
         <h2 id="testimonials-title" className="text-h2">
           Какво казват семействата

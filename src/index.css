@@ -17,6 +17,7 @@
   --placeholder-edge: #B9A68C;
   --grain-opacity: 0.35;
   --header-h: 5rem;
+  color-scheme: only light;
 }
 
 @media (min-width: 48rem) {
@@ -42,7 +43,7 @@
     --placeholder: #4A3D33;
     --placeholder-edge: #7A6756;
     --grain-opacity: 0.18;
-    color-scheme: dark;
+    color-scheme: only dark;
   }
 }
 
