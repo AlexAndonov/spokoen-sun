@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import { site } from '../content/site'
-import { ExampleTag } from './ExampleTag'
 
 export function Footer() {
   return (
@@ -42,7 +41,6 @@ export function Footer() {
               <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
             </svg>
           </a>
-          <ExampleTag>Примерни данни за контакт</ExampleTag>
         </div>
       </div>
       <div className="gutter mx-auto max-w-6xl border-t border-hairline py-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]">

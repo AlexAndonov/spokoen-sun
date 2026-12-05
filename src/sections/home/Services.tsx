@@ -1,69 +1,75 @@
-import { Link } from 'react-router'
-import { formatPrice, services, type Benefit } from '../../content/site'
-import { ExampleTag } from '../../components/ExampleTag'
+import { offers } from '../../content/site'
+import { BookButton } from '../../components/Cta'
+import { Swoosh } from '../../components/Swoosh'
 
-function Benefits({ items }: { items: Benefit[] }) {
+// Точките са горчичните от „sun“ в логото, същите като в примерния разговор в „Моят подход“.
+function DotList({ items }: { items: string[] }) {
   return (
-    <ul className="flex flex-col gap-3 text-[1.0625rem] leading-snug">
-      {items.map((b) => (
-        <li key={b.lead} className="flex gap-3">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="mt-0.5 shrink-0 text-link">
-            <path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="text-balance">
-            <strong className="font-semibold text-ink">{b.lead}</strong> {b.rest}
-          </span>
+    <ul className="flex flex-col gap-2">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 leading-snug">
+          <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-sun" />
+          <span>{item}</span>
         </li>
       ))}
     </ul>
   )
 }
 
+function ListTitle({ children }: { children: string }) {
+  return <h4 className="mb-3 font-display text-[1.1875rem] font-bold">{children}</h4>
+}
+
 export function Services() {
+  const { main, single } = offers
   return (
-    <section id="uslugi" aria-labelledby="services-title" className="border-t border-hairline">
-      <div className="gutter mx-auto flex max-w-6xl flex-col gap-12 py-16 md:py-24">
-        <div className="flex max-w-[36em] flex-col gap-4">
-          <h2 id="services-title" className="text-h2">
-            Как мога да помогна
-          </h2>
-          <p className="text-muted">Три пакета, всеки съобразен с възрастта на детето.</p>
-        </div>
+    <section id="uslugi" aria-labelledby="services-title" className="bg-surface">
+      <div className="gutter mx-auto flex max-w-6xl flex-col gap-10 py-16 md:gap-12 md:py-24">
+        <h2 id="services-title" className="text-h2">
+          {offers.title}
+        </h2>
 
-        <ul className="grid gap-6 md:grid-cols-3">
-          {services.slice(0, 3).map((s) => (
-            <li key={s.slug} className="flex flex-col gap-5 rounded-md border border-hairline bg-card p-6 md:p-7">
-              <h3 className="text-h3">{s.audience}</h3>
-              <p>
-                <strong className="font-semibold">Подходящо, ако</strong> {s.bestIf}
-              </p>
+        <ul className="grid gap-6 md:grid-cols-12 md:items-stretch">
+          <li className="flex flex-col rounded-md border border-hairline bg-card p-6 md:col-span-7 md:p-10">
+            <h3 className="text-h2">{main.name}</h3>
+            <Swoosh className="mt-3 w-36 md:w-44" />
+            <p className="mt-5 max-w-[30em]">{main.forText}</p>
 
-              <div className="border-t border-hairline pt-5">
-                <Benefits items={s.benefits} />
-              </div>
+            <div className="mt-8">
+              <ListTitle>{main.includesTitle}</ListTitle>
+              <p className="mb-3 text-muted">{main.includesLead}</p>
+              <DotList items={main.includes} />
+            </div>
 
-              <div className="mt-auto flex flex-col items-start gap-2 border-t border-hairline pt-5">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-muted">
-                  <span>
-                    От <span className="font-semibold text-ink">{formatPrice(s.priceFrom)}</span> · {s.priceNote}
-                  </span>
-                  <ExampleTag>Примерна цена</ExampleTag>
-                </p>
-                <Link to={`/uslugi/${s.slug}`} className="inline-flex min-h-11 items-center font-semibold">
-                  Вижте какво включва<span className="sr-only">: {s.audience}</span>
-                  <span aria-hidden="true">&nbsp;→</span>
-                </Link>
-              </div>
-            </li>
-          ))}
+            <div className="mt-auto flex flex-col gap-4 pt-10">
+              <p className="text-small text-muted">{main.note}</p>
+              <BookButton placement="services-main" className="w-full sm:w-auto sm:self-start">
+                {main.cta}
+              </BookButton>
+            </div>
+          </li>
+
+          <li className="flex flex-col rounded-md border border-hairline bg-card p-6 md:col-span-5 md:p-8">
+            <h3 className="text-h3 font-bold">{single.name}</h3>
+            <p className="mt-2 text-small text-muted">{single.facts.join(' · ')}</p>
+
+            <div className="mt-8">
+              <ListTitle>{single.coversTitle}</ListTitle>
+              <DotList items={single.covers} />
+            </div>
+
+            <div className="mt-6">
+              <ListTitle>{single.includesTitle}</ListTitle>
+              <DotList items={single.includes} />
+            </div>
+
+            <div className="mt-auto pt-10">
+              <BookButton placement="services-single" className="w-full sm:w-auto">
+                {single.cta}
+              </BookButton>
+            </div>
+          </li>
         </ul>
-
-        <div className="flex flex-col text-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
-          <p>Не знаете кой е за вас?</p>
-          <Link to="/#razgovor" className="inline-flex min-h-11 items-center">
-            Започнете с безплатен разговор
-          </Link>
-        </div>
       </div>
     </section>
   )

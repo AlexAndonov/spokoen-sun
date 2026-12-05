@@ -27,7 +27,12 @@ export function BookButton({
   return (
     <Link
       to={to}
-      onClick={() => track('booking_clicked', service ? { placement, service } : { placement })}
+      onClick={(e) => {
+        // TODO: бутоните засега не водят никъде. Да се реши с Радостина как клиентите запазват час
+        // (телефон, Viber, форма) и да се смени `to`, след което да се махне preventDefault.
+        e.preventDefault()
+        track('booking_clicked', service ? { placement, service } : { placement })
+      }}
       className={`inline-flex items-center justify-center rounded-full bg-accent font-semibold whitespace-nowrap text-on-accent no-underline hover:bg-accent-hover focus-visible:outline-ink ${sizes[size]} ${className}`}
     >
       {children}

@@ -16,6 +16,9 @@
   --placeholder: #DFCFB9;
   --placeholder-edge: #B9A68C;
   --grain-opacity: 0.35;
+  /* Цветовете от логото: само за дребни акценти (линии, отделни думи), никога за бутони. */
+  --rose: #A03A42;
+  --sun: #B97D0B;
   --header-h: 5rem;
   color-scheme: only light;
 }
@@ -43,6 +46,8 @@
     --placeholder: #4A3D33;
     --placeholder-edge: #7A6756;
     --grain-opacity: 0.18;
+    --rose: #D88990;
+    --sun: #E0B04F;
     color-scheme: only dark;
   }
 }
@@ -63,6 +68,8 @@
   --color-hairline: var(--hairline);
   --color-placeholder: var(--placeholder);
   --color-placeholder-edge: var(--placeholder-edge);
+  --color-rose: var(--rose);
+  --color-sun: var(--sun);
 }
 
 @theme {
