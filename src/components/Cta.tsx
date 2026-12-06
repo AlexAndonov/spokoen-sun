@@ -33,7 +33,7 @@ export function BookButton({
         e.preventDefault()
         track('booking_clicked', service ? { placement, service } : { placement })
       }}
-      className={`inline-flex items-center justify-center rounded-full bg-accent font-semibold whitespace-nowrap text-on-accent no-underline hover:bg-accent-hover focus-visible:outline-ink ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full bg-accent font-semibold whitespace-nowrap text-on-accent no-underline transition-[background-color,scale] duration-150 ease-(--ease-out) hover:bg-accent-hover active:scale-97 motion-reduce:active:scale-100 focus-visible:outline-ink ${sizes[size]} ${className}`}
     >
       {children}
     </Link>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #FCF9F5;
-  --surface: #F4ECE1;
+  --bg: #FDFCFA;
+  --surface: #F8F3EC;
   --card: #FFFFFF;
   --text: #2A2522;
   --muted: #6B625B;
@@ -20,6 +20,7 @@
   --rose: #A03A42;
   --sun: #B97D0B;
   --header-h: 5rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: only light;
 }
 
@@ -248,6 +249,25 @@
     transition:
       opacity 500ms ease-out var(--reveal-delay, 0s),
       transform 500ms ease-out var(--reveal-delay, 0s);
+  }
+  /* Съобщенията в примерния чат идват едно след друго, откъм аватара. */
+  .reveal.reveal-bubble {
+    transform: translateY(8px) scale(0.97);
+    transform-origin: bottom left;
+  }
+  .reveal-in.reveal-bubble {
+    transform: none;
+    transition:
+      opacity 300ms var(--ease-out) var(--reveal-delay, 0s),
+      transform 300ms var(--ease-out) var(--reveal-delay, 0s);
+  }
+  /* Нишката в „Често проблемът е по-голям“: всяко парче се изтегля надолу към следващия възел, след като редът се появи. */
+  .thread-row.reveal .thread {
+    clip-path: inset(0 0 100% 0);
+  }
+  .thread-row.reveal-in .thread {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 600ms var(--ease-out) calc(var(--reveal-delay, 0s) + 250ms);
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal {

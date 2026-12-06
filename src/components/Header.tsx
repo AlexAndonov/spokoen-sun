@@ -68,7 +68,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Основно меню"
-          className="absolute inset-x-0 top-full border-y border-hairline bg-bg shadow-[0_12px_24px_-16px_rgb(0_0_0/0.25)] md:hidden"
+          className="absolute inset-x-0 top-full border-y border-hairline bg-bg shadow-[0_12px_24px_-16px_rgb(0_0_0/0.25)] transition-[opacity,translate] duration-200 ease-(--ease-out) starting:-translate-y-2 starting:opacity-0 motion-reduce:starting:translate-y-0 md:hidden"
         >
           <ul className="gutter mx-auto flex max-w-6xl flex-col py-2">
             {navLinks.map((link) => (

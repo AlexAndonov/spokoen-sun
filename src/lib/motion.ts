@@ -1,9 +1,9 @@
 const MAX_DELAY = 0.4
 
-function reveal(targets: Element[], stagger: number) {
+function reveal(targets: Element[], stagger: number, variant?: string) {
   if (!targets.length) return () => {}
 
-  targets.forEach((el) => el.classList.add('reveal'))
+  targets.forEach((el) => el.classList.add('reveal', ...(variant ? [variant] : [])))
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -24,7 +24,7 @@ function reveal(targets: Element[], stagger: number) {
   return () => {
     observer.disconnect()
     targets.forEach((el) => {
-      el.classList.remove('reveal', 'reveal-in')
+      el.classList.remove('reveal', 'reveal-in', ...(variant ? [variant] : []))
       ;(el as HTMLElement).style.removeProperty('--reveal-delay')
     })
   }
@@ -39,6 +39,7 @@ export function initMotion() {
 
   const blocks: Element[] = []
   const items: Element[] = []
+  const steps: Element[] = []
 
   Array.from(main.querySelectorAll(':scope > section'))
     .slice(1)
@@ -47,12 +48,14 @@ export function initMotion() {
       if (!container) return
       Array.from(container.children).forEach((child) => {
         if (holdsBooking(child)) return
-        if (child.matches('ul, ol')) items.push(...Array.from(child.children))
+        // Блок с data-reveal-steps (примерният чат) се появява на части: всеки [data-reveal-step] поотделно.
+        if (child.matches('[data-reveal-steps]')) steps.push(...Array.from(child.querySelectorAll('[data-reveal-step]')))
+        else if (child.matches('ul, ol')) items.push(...Array.from(child.children))
         else blocks.push(child)
       })
     })
 
-  const cleanups = [reveal(blocks, 0.08), reveal(items, 0.1)]
+  const cleanups = [reveal(blocks, 0.08), reveal(items, 0.1), reveal(steps, 0.15, 'reveal-bubble')]
 
   const onFocusIn = (event: FocusEvent) => {
     const el = (event.target as Element).closest<HTMLElement>('.reveal:not(.reveal-in)')

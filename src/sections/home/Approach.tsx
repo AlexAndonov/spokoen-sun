@@ -7,7 +7,7 @@ type Message = (typeof approach.chat.messages)[number]
 
 function Bubble({ message, first }: { message: Message; first: boolean }) {
   return (
-    <li className="flex items-end gap-3">
+    <li data-reveal-step className="flex items-end gap-3">
       {/* Аватарът стои само до първото съобщение, както в чат. */}
       {first ? (
         <img src="/brand/logo-circle.svg" alt="" width={892} height={892} className="size-11 shrink-0 rounded-full border border-hairline bg-card" />
@@ -63,13 +63,14 @@ export function Approach() {
           </BookButton>
         </div>
 
-        <figure className="flex flex-col gap-4 md:col-span-6 md:pl-6 lg:pl-12">
+        {/* Съобщенията се появяват едно по едно (вж. lib/motion.ts), а не като един блок. */}
+        <figure data-reveal-steps className="flex flex-col gap-4 md:col-span-6 md:pl-6 lg:pl-12">
           <ol aria-label="Примерен разговор във Viber" className="flex flex-col gap-2">
             {approach.chat.messages.map((m, i) => (
               <Bubble key={m.time} message={m} first={i === 0} />
             ))}
           </ol>
-          <figcaption className="pl-14">
+          <figcaption data-reveal-step className="pl-14">
             <ExampleTag />
           </figcaption>
         </figure>
