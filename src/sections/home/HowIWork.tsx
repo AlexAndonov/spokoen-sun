@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { workProcess, type WorkStepKind } from '../../content/site'
-import { ExampleTag } from '../../components/ExampleTag'
 
 // „Как протича работата“: всяка стъпка е голяма карта с текст вляво и малка илюстрация вдясно, която показва стъпката.
 // На широк екран картите залепват под хедъра една върху друга при скролване (всяка малко по-ниско от предишната),
@@ -41,16 +40,13 @@ function Icon({ kind, className = '' }: { kind: WorkStepKind | 'play' | 'check';
   )
 }
 
-// Прозорче с горна лента: икона, име и знак, че съдържанието е пример.
+// Прозорче с горна лента: икона и име.
 function Window({ kind, label, children }: { kind: WorkStepKind; label: string; children: ReactNode }) {
   return (
     <figure className="w-full max-w-md min-w-0 overflow-hidden rounded-md border border-hairline bg-card">
       <figcaption className="flex items-center gap-2.5 border-b border-hairline px-4 py-3 text-small text-muted">
         <Icon kind={kind} className="size-4.5 shrink-0" />
         <span>{label}</span>
-        <span className="ml-auto">
-          <ExampleTag />
-        </span>
       </figcaption>
       <div className="p-4 sm:p-5">{children}</div>
     </figure>
@@ -63,14 +59,7 @@ function CallVisual() {
   const v = visuals.call
   return (
     <Window kind="call" label={v.label}>
-      <div className="flex items-center gap-3">
-        <img src="/brand/logo-circle.svg" alt="" width={892} height={892} className="size-11 shrink-0 rounded-full border border-hairline bg-card" />
-        <div className="flex flex-col">
-          <span className="font-semibold">Радостина</span>
-          <span className="text-small text-muted">{v.who}</span>
-        </div>
-      </div>
-      <p className="mt-5 text-small text-muted">{v.topicsTitle}</p>
+      <p className="text-small text-muted">{v.topicsTitle}</p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {v.topics.map((t) => (
           <li key={t} className="rounded-full border border-hairline px-3 py-1 text-small">
@@ -97,11 +86,12 @@ function LogVisual() {
             </th>
           </tr>
         </thead>
-        <tbody>
-          {v.rows.map(([time, what]) => (
-            <tr key={time} className="border-t border-hairline">
-              <td className="py-2 font-semibold tabular-nums">{time}</td>
-              <td className="py-2">{what}</td>
+        {/* Празни редове като на истински шаблон, който попълвате. */}
+        <tbody aria-hidden="true">
+          {Array.from({ length: v.emptyRows }, (_, i) => (
+            <tr key={i} className="h-10 border-t border-hairline">
+              <td className="border-r border-dashed border-hairline" />
+              <td />
             </tr>
           ))}
         </tbody>
@@ -147,7 +137,7 @@ function ViberVisual() {
       <ul className="flex flex-col">
         {v.days.map((d, i) => (
           <li key={d.day} className={`flex items-center gap-3 py-2.5 ${i > 0 ? 'border-t border-hairline' : ''}`}>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-rose/10 text-rose">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-card text-link">
               <Icon kind="viber" className="size-4.5" />
             </span>
             <span className="flex min-w-0 flex-col">
@@ -175,13 +165,15 @@ export function HowIWork() {
     <section id="kak-rabotya" aria-labelledby="how-title" className="bg-bg">
       <div className="gutter mx-auto flex max-w-6xl flex-col py-16 md:py-24">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <h2 id="how-title" className="text-h2">
-            {workProcess.title} <span className="soft-italic text-rose">{workProcess.titleEmphasis}</span>
+          <h2 id="how-title" className="text-center text-h1 font-semibold">
+            {workProcess.title}
           </h2>
           <p className="mt-4 text-pretty text-muted">{workProcess.lead}</p>
         </div>
 
-        <ol className="mt-12 flex flex-col gap-6 md:mt-16">
+        {/* На широк екран голямото разстояние между картите държи залепената карта изцяло видима известно време,
+            преди следващата да я покрие, за да не трябва да се скролва прецизно. */}
+        <ol className="mt-12 flex flex-col gap-6 md:mt-16 lg:gap-[18vh]">
           {workProcess.steps.map((step, i) => {
             const Visual = visualFor[step.kind]
             return (

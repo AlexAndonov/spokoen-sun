@@ -168,7 +168,10 @@ export function Approach() {
 
         <div className="mt-16 grid items-center gap-12 md:mt-24 md:grid-cols-12">
           <div className="flex flex-col items-start gap-4 md:order-2 md:col-span-6">
-            <h3 className={blockTitle}>{approach.plan.title}</h3>
+            <div>
+              <h3 className={blockTitle}>{approach.plan.title}</h3>
+              <p className="mt-1 font-display text-[1.25rem] leading-snug text-muted">{approach.plan.subtitle}</p>
+            </div>
             <p className="max-w-[32em]">{approach.plan.text}</p>
             <BookButton placement="approach" className="mt-6 max-md:w-full">
               {bookingLabel}
