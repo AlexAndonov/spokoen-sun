@@ -275,6 +275,33 @@
   }
 }
 
+/* „Моят подход“: известието на телефона се спуска отгоре, както пристига истинско известие. Без движение при reduced motion. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-notification {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.97);
+      transform-origin: top center;
+    }
+    [data-shown] .phone-notification {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 400ms var(--ease-out) 250ms,
+        transform 400ms var(--ease-out) 250ms;
+    }
+    /* Листът „Вашият план“: отметките се изписват една след друга. */
+    .plan-check {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    [data-shown] .plan-check {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 350ms var(--ease-out) calc(250ms + var(--i, 0) * 140ms);
+    }
+  }
+}
+
 /* „Как протича работата“: на широк екран картите залепват под хедъра една върху друга, всяка с 1rem по-ниско от предишната. */
 @layer components {
   @media (min-width: 64rem) {
