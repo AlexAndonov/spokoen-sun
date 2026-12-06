@@ -62,7 +62,7 @@ function ServiceDetail({ service }: { service: Service }) {
         <ul className="flex flex-col">
           {service.benefits.map((b) => (
             <li key={b.lead} className="border-t border-hairline py-5 first:border-t-0 first:pt-0">
-              <p className="font-display text-[1.25rem] leading-snug [font-variation-settings:'SOFT'_60]">
+              <p className="font-display text-[1.25rem] leading-snug">
                 <span className="font-semibold">{b.lead}</span> {b.rest}
               </p>
               <p className="mt-1 max-w-[34em] text-muted">{b.detail}</p>
@@ -109,7 +109,7 @@ function ServiceDetail({ service }: { service: Service }) {
           {others.map((s) => (
             <li key={s.slug} className="border-t border-hairline first:border-t-0">
               <Link to={`/uslugi/${s.slug}`} className="group flex flex-col gap-1 py-5 text-ink no-underline">
-                <span className="font-display text-[1.25rem] text-link underline decoration-1 underline-offset-[3px] [font-variation-settings:'SOFT'_60] group-hover:decoration-2">
+                <span className="font-display text-[1.25rem] text-link underline decoration-1 underline-offset-[3px] group-hover:decoration-2">
                   {s.audience}
                 </span>
                 <span className="text-muted">Подходящо, ако {s.bestIf}</span>

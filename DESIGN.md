@@ -19,21 +19,18 @@ typography:
     fontWeight: 400
     lineHeight: 1.06
     letterSpacing: "-0.01em"
-    fontVariation: "'SOFT' 60"
   headline:
     fontFamily: "Literata Variable, Georgia, serif"
     fontSize: "clamp(1.875rem, 1.4rem + 2vw, 2.5rem)"
     fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.01em"
-    fontVariation: "'SOFT' 60"
   title:
     fontFamily: "Literata Variable, Georgia, serif"
     fontSize: "clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem)"
     fontWeight: 400
     lineHeight: 1.25
     letterSpacing: "-0.01em"
-    fontVariation: "'SOFT' 60"
   body:
     fontFamily: "Onest Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "1.125rem"
@@ -59,19 +56,16 @@ typography:
     fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.375
-    fontVariation: "'SOFT' 100"
   subtitle:
     fontFamily: "Literata Variable, Georgia, serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.3
-    fontVariation: "'SOFT' 60"
   log-time:
     fontFamily: "Literata Variable, Georgia, serif"
     fontSize: "1.5rem"
     fontWeight: 400
     lineHeight: 1
-    fontVariation: "'SOFT' 60"
   tag:
     fontFamily: "Onest Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "0.75rem"

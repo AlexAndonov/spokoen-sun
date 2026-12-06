@@ -5,7 +5,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
     <div className="border-t border-hairline">
       {items.map((item) => (
         <details key={item.question} className="faq group border-b border-hairline">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[1.25rem] leading-snug text-ink [font-variation-settings:'SOFT'_60] [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[1.25rem] leading-snug text-ink [&::-webkit-details-marker]:hidden">
             {item.question}
             <svg
               width="20"

@@ -75,7 +75,7 @@ export function Header() {
               <li key={link.href} className="border-b border-hairline last:border-b-0">
                 <Link
                   to={link.href}
-                  className="block py-4 font-display text-[1.25rem] text-ink no-underline [font-variation-settings:'SOFT'_60]"
+                  className="block py-4 font-display text-[1.25rem] text-ink no-underline"
                 >
                   {link.label}
                 </Link>
