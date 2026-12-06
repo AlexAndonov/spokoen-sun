@@ -277,6 +277,16 @@
   }
 }
 
+/* „Как протича работата“: на широк екран картите залепват под хедъра една върху друга, всяка с 1rem по-ниско от предишната. */
+@layer components {
+  @media (min-width: 64rem) {
+    .how-card {
+      position: sticky;
+      top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem + var(--stack, 0) * 1rem);
+    }
+  }
+}
+
 @layer components {
   .book { border-radius: 10px; overflow: hidden; border: 1px solid var(--placeholder-edge); color: var(--text); }
   .book-page { background: var(--card); }
