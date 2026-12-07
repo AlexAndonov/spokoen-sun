@@ -5,7 +5,6 @@ import { Approach } from '../sections/home/Approach'
 import { HowIWork } from '../sections/home/HowIWork'
 import { Services } from '../sections/home/Services'
 import { Testimonials } from '../sections/home/Testimonials'
-import { FinalCta } from '../sections/home/FinalCta'
 
 export function Home() {
   return (
@@ -17,7 +16,6 @@ export function Home() {
       <HowIWork />
       <Services />
       <Testimonials />
-      <FinalCta />
     </>
   )
 }

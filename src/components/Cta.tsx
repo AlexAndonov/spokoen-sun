@@ -6,12 +6,14 @@ import { track } from '../lib/analytics'
 type BookButtonProps = {
   placement: string
   service?: ServiceSlug
-  size?: 'md' | 'sm'
+  size?: 'lg' | 'md' | 'sm'
   className?: string
   children?: ReactNode
 }
 
 const sizes = {
+  // За най-важните места, където родителят решава да се запише (напр. под картите с услугите).
+  lg: 'min-h-15 px-8 text-[1.125rem] sm:px-11 sm:text-[1.25rem]',
   md: 'min-h-13 px-7 text-[1.0625rem]',
   sm: 'min-h-11 px-4 text-small',
 }
