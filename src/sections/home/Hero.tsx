@@ -4,14 +4,15 @@ import { PhotoPlaceholder } from '../../components/PhotoPlaceholder'
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="gutter mx-auto max-w-6xl pt-8 pb-16 md:pt-16 md:pb-24">
-      <div className="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
-        <div className="flex min-w-0 flex-col items-start gap-6 [container-type:inline-size] md:col-span-7">
+    <section aria-labelledby="hero-title" className="gutter mx-auto max-w-6xl pt-6 pb-12 md:pt-16 md:pb-24">
+      <div className="grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
+        <div className="flex min-w-0 flex-col items-start gap-5 md:gap-6 [container-type:inline-size] md:col-span-7">
           <h1 id="hero-title" className="text-display text-heading">
             {hero.headline} <span className="block">{hero.headlineEmphasis}</span>
           </h1>
           <p className="max-w-[34em] text-body">{hero.lead}</p>
-          <div className="flex flex-col items-start gap-3">
+          {/* data-hero-cta: докато този бутон се вижда, хедърът на телефон не показва своя (Header.tsx). */}
+          <div data-hero-cta className="flex flex-col items-start gap-3">
             <BookButton placement="hero" />
             <p className="text-small text-muted">{hero.reassurance}</p>
           </div>

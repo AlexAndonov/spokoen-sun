@@ -1,9 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { workProcess, type WorkStepKind } from '../../content/site'
 
 // „Как протича работата“: всяка стъпка е голяма карта с текст вляво и малка илюстрация вдясно, която показва стъпката.
-// На широк екран картите залепват под хедъра една върху друга при скролване (всяка малко по-ниско от предишната),
-// на телефон са просто една под друга.
+// При скролване картите залепват една върху друга (стиловете са в index.css, .how-card), и на телефон, и на широк екран.
 
 function Icon({ kind, className = '' }: { kind: WorkStepKind | 'play' | 'check'; className?: string }) {
   const paths: Record<WorkStepKind | 'play' | 'check', ReactNode> = {
@@ -86,11 +85,11 @@ function LogVisual() {
             </th>
           </tr>
         </thead>
-        {/* Празни редове като на истински шаблон, който попълвате. */}
+        {/* Редове като на истински шаблон, който попълвате: примерни часове, „Какво се случи“ е празно. */}
         <tbody aria-hidden="true">
-          {Array.from({ length: v.emptyRows }, (_, i) => (
-            <tr key={i} className="h-10 border-t border-hairline">
-              <td className="border-r border-dashed border-hairline" />
+          {v.times.map((time) => (
+            <tr key={time} className="h-10 border-t border-hairline">
+              <td className="border-r border-dashed border-hairline text-muted tabular-nums">{time}</td>
               <td />
             </tr>
           ))}
@@ -147,8 +146,7 @@ function ViberVisual() {
             <span className="ml-auto self-start pt-0.5 text-label text-muted tabular-nums">{d.time}</span>
           </li>
         ))}
-      </ul>
-      <p className="mt-2 border-t border-dashed border-hairline pt-3 text-small text-muted">{v.more}</p>
+      </ul>
     </Window>
   )
 }
@@ -160,45 +158,62 @@ const visualFor: Record<WorkStepKind, () => ReactNode> = {
   viber: ViberVisual,
 }
 
+// Записва височината на всяка карта в --card-h, за да знае CSS-ът кога висока карта е прочетена докрай и може да залепне.
+function useCardHeights() {
+  const ref = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    const cards = Array.from(ref.current?.children ?? []) as HTMLElement[]
+    const observer = new ResizeObserver((entries) => {
+      entries.forEach((e) => {
+        const el = e.target as HTMLElement
+        el.style.setProperty('--card-h', `${el.offsetHeight}px`)
+      })
+    })
+    cards.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+  return ref
+}
+
 export function HowIWork() {
+  const listRef = useCardHeights()
   return (
     <section id="kak-rabotya" aria-labelledby="how-title" className="bg-bg">
-      <div className="gutter mx-auto flex max-w-6xl flex-col py-16 md:py-24">
+      <div className="gutter mx-auto flex max-w-6xl flex-col py-12 md:py-24">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <h2 id="how-title" className="text-center text-h1 font-semibold">
             {workProcess.title}
-          </h2>
-          <p className="mt-4 text-pretty text-muted">{workProcess.lead}</p>
+          </h2>
         </div>
 
-        {/* На широк екран голямото разстояние между картите държи залепената карта изцяло видима известно време,
+        {/* Голямото разстояние между картите държи залепената карта изцяло видима известно време,
             преди следващата да я покрие, за да не трябва да се скролва прецизно. */}
-        <ol className="mt-12 flex flex-col gap-6 md:mt-16 lg:gap-[18vh]">
+        <ol ref={listRef} className="mt-8 flex flex-col gap-[12vh] md:mt-16 lg:gap-[18vh]">
           {workProcess.steps.map((step, i) => {
             const Visual = visualFor[step.kind]
             return (
               <li
                 key={step.kind}
                 style={{ '--stack': i } as CSSProperties}
-                className="how-card grid grid-cols-1 overflow-hidden rounded-[1.25rem] border border-hairline bg-card lg:min-h-[30rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+                className="how-card grid grid-cols-1 overflow-hidden rounded-[1.25rem] border border-hairline bg-card shadow-[0_-10px_30px_-24px_rgb(42_37_34/0.35)] lg:min-h-[30rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
               >
-                <div className="flex flex-col p-6 sm:p-8 lg:p-12">
-                  <span aria-hidden="true" className="font-display text-[2.75rem] leading-none text-muted/70 tabular-nums lg:text-[3.5rem]">
+                <div className="flex flex-col p-5 sm:p-8 lg:p-12">
+                  <span aria-hidden="true" className="font-display text-[2.25rem] leading-none text-muted/70 tabular-nums sm:text-[2.75rem] lg:text-[3.5rem]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-4 text-h3">
+                  <h3 className="mt-3 text-h3 sm:mt-4">
                     <span className="sr-only">{i + 1}. </span>
                     {step.title}
                   </h3>
-                  <p className="mt-3 max-w-[30em] text-pretty">{step.text}</p>
+                  <p className="mt-2 max-w-[30em] text-pretty sm:mt-3">{step.text}</p>
 
-                  <div className="mt-8 border-t border-hairline pt-5 lg:mt-auto">
+                  <div className="mt-6 border-t border-hairline pt-4 sm:mt-8 sm:pt-5 lg:mt-auto">
                     <p className="text-small text-muted">{workProcess.getsLabel}</p>
                     <p className="mt-1 max-w-[28em] font-semibold text-pretty">{step.gets}</p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center bg-surface p-4 sm:p-8 lg:p-10">
+                <div className="flex items-center justify-center bg-surface p-3 sm:p-8 lg:p-10">
                   <Visual />
                 </div>
               </li>

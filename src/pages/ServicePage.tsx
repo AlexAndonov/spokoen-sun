@@ -104,7 +104,7 @@ function ServiceDetail({ service }: { service: Service }) {
         <Faq items={service.faq} />
       </SplitSection>
 
-      <SplitSection id="other-services" title="Не е точно вашата ситуация?">
+      <SplitSection id="other-services" title="Не е точно Вашата ситуация?">
         <ul className="flex flex-col">
           {others.map((s) => (
             <li key={s.slug} className="border-t border-hairline first:border-t-0">
@@ -126,8 +126,8 @@ function ServiceDetail({ service }: { service: Service }) {
             Първо да поговорим
           </h2>
           <p className="max-w-[34em]">
-            Безплатният разговор е най-лесният начин да разберете дали този пакет е подходящ за семейството ви. Ако не
-            е, ще ви кажа.
+            Безплатният разговор е най-лесният начин да разберете дали този пакет е подходящ за семейството Ви. Ако не
+            е, ще Ви кажа.
           </p>
           <BookButton placement="service-final" service={service.slug} />
           <p className="text-small text-muted">Без ангажимент.</p>

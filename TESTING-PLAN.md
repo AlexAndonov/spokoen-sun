@@ -8,7 +8,7 @@
 
 1. `npm run build` минава (tsc + vite build).
 2. Един Playwright smoke тест (десктоп + мобилен размер ~390px):
-   - отварят се всички пътища: `/`, всеки `/uslugi/:slug` от `services` в `src/content/site.ts`, `/poveritelnost`, `/otkaz-ot-otgovornost`; непознат път показва 404 страницата;
+   - отварят се всички пътища: `/`, всеки `/uslugi/:slug` от `services` в `src/content/site.ts`, `/poveritelnost`; непознат път показва 404 страницата;
    - всеки вътрешен `href` води до съществуваща страница, всяка `#котва` има елемент с такова `id`;
    - всяко `<img>` се зарежда (naturalWidth > 0), включително `public/about/*`;
    - няма грешки в конзолата;

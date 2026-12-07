@@ -129,7 +129,7 @@ Rejected, confirmed by the brief: pastel clouds, plush animals and baby-blue nur
 
 **Key Characteristics:**
 - One accent colour (moss-olive) on warm neutral grounds, in light and warm-dim dark
-- Soft Literata headings with Onest body at 18px on phones
+- Soft Literata headings with Onest body at 16px on phones and 18px from tablet up
 - Flat, hairline-divided surfaces; a single soft shadow reserved for the mobile menu overlay
 - A pill-shaped primary button is the only pill-shaped control; everything else is gently rounded (6px to 10px)
 - A sleep log, not a feature grid, carries the recognition moment: timestamps in front of real situations
@@ -145,7 +145,8 @@ A warm neutral pair carries the page and one muted green carries every action.
 - **Logo colours** (traced from the client's PNG, Nov 2026): raspberry `#A03A42`, mustard "sun" `#B97D0B`, drawing brown `#5E290E`, name burgundy `#3C0409`. Logo files live in `public/brand/`. The header uses `logo-circle.svg` (the original round logo without the name underneath).
 - **Cream** (`#F7EFE7`) page. Alternate section bands and the footer use **Soft Sand** (`#F1E7DB`); the earlier peach `#F3DFC6` was dropped (client found it heavy).
 - **Card** (`#FFFCF8`, dark `#2A2623`) with a hairline border: service cards, the free-guide panel, quiz options and result, booking choices. Cards never use the section-band colour.
-- **Mustard** (`#F6C95A`, the stars in the client's posts): not used yet; small decoration only if ever, never text or controls.
+- **Star mustard** (`--star`, `#E8A91F`, dark `#E0B04F`; the stars in the client's posts): the five decorative stars on each testimonial card (Dec 2026). Decoration only, never text or controls.
+- **Testimonials** (Dec 2026): a moving strip of cards alternating white card and warm surface (no green), each opening with one verbatim sentence from the review in serif, then the rest of the review clamped to three lines with "Прочети целия отзив". On touch screens the strip is a real horizontal scroll that advances by itself and can be swiped; it resumes 2 s after the finger leaves.
 
 ### Neutral
 - **Linen** (`#F6F1EA`, dark: `#1E1B19`): the page background.
@@ -174,7 +175,7 @@ A warm neutral pair carries the page and one muted green carries every action.
 - **Display** (400, `clamp(2rem, 11cqi, 4.5rem)`, 1.06): the home hero headline, with one italic emphasised phrase. Sized from the width of the hero column (container query units) so that the italic phrase always fits on one line.
 - **Headline** (400, `clamp(1.875rem, 1.4rem + 2vw, 2.5rem)`, 1.15): section headings.
 - **Title** (400, `clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem)`, 1.25): card and quiz-question headings.
-- **Body** (400, 1.125rem, 1.6): running text, 18px on phones; measure stays near 34em in hero and guide copy.
+- **Body** (400, 1rem at 1.55 on phones, 1.125rem at 1.6 from 48rem): running text. Phones are one step smaller across the board (Dec 2026: at 18px a phone showed too little per screen); small text is 0.875rem there. Measure stays near 34em in hero and guide copy.
 - **Small** (400, 0.9375rem, 1.5): secondary lines, microcopy under buttons, benefits lists.
 - **Subtitle** (400, 1.25rem, 1.3): the serif used for mobile menu links, FAQ questions and short testimonial lines.
 - **Quote** (400 italic, 1.1875rem, 1.375): the marked example testimonial and recognition-list lines, at the soft-italic setting.
@@ -187,9 +188,9 @@ A warm neutral pair carries the page and one muted green carries every action.
 
 ## Layout
 
-One centred container (max width 72rem) with a fluid gutter (`clamp(1rem, 4vw, 2.5rem)`, plus safe-area insets). Phones are a single column; from 48rem the home hero uses a 12-column grid (copy in 7, photo in 5) and the guide panel uses 4 and 8. Home sections are separated by a hairline top border and generous vertical padding (4rem on phones, 6rem from medium). Three-item groups (services, how it works) sit in three columns from medium and stack on phones.
+One centred container (max width 72rem) with a fluid gutter (`clamp(1rem, 4vw, 2.5rem)`, plus safe-area insets). Phones are a single column; from 48rem the home hero uses a 12-column grid (copy in 7, photo in 5) and the guide panel uses 4 and 8. Home sections are separated by a hairline top border and generous vertical padding (3rem on phones, 6rem from medium). "Как протича работата" cards stack on scroll at every width: a card that fits sticks under the header, a taller one sticks once its bottom reaches the screen bottom, and the next card slides over it with a faint upward shadow (it genuinely floats). Three-item groups (services, how it works) sit in three columns from medium and stack on phones.
 
-The sticky header is `--header-h` tall (4rem, 5rem from medium) and the page carries a matching `scroll-padding-top` so anchor targets never hide under it. On the home page and on service pages, phones get a fixed bottom booking bar instead of the header button (the hero button is the only one in the first screen); the bar appears when the hero button scrolls away and hides at the final call to action. Every tappable link and control is at least 44px tall.
+The sticky header is `--header-h` tall (4rem on phones, 6.5rem from medium) and the page carries a matching `scroll-padding-top` so anchor targets never hide under it. On the home page and on service pages, phones get a fixed bottom booking bar instead of the header button (the hero button is the only one in the first screen); the bar appears when the hero button scrolls away and hides at the final call to action. Every tappable link and control is at least 44px tall.
 
 ## Elevation & Depth
 

@@ -19,9 +19,25 @@
   /* Цветовете от логото: само за дребни акценти (линии, отделни думи), никога за бутони. */
   --rose: #A03A42;
   --sun: #B97D0B;
-  --header-h: 5rem;
+  /* Звездичките в отзивите: горчицата от постовете на Радостина. Само украса, никога текст. */
+  --star: #E8A91F;
+  --header-h: 4rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: only light;
+}
+
+/* На телефон всичко е с една стъпка по-малко (текст 16px вместо 18px, по-ниски заглавия и хедър),
+   за да се вижда повече от всеки екран. От 48rem нагоре размерите са както преди. */
+@media (max-width: 47.99rem) {
+  :root {
+    --text-body: 1rem;
+    --text-body--line-height: 1.55;
+    --text-small: 0.875rem;
+  }
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -49,6 +65,7 @@
     --grain-opacity: 0.18;
     --rose: #D88990;
     --sun: #E0B04F;
+    --star: #E0B04F;
     color-scheme: only dark;
   }
 }
@@ -71,6 +88,7 @@
   --color-placeholder-edge: var(--placeholder-edge);
   --color-rose: var(--rose);
   --color-sun: var(--sun);
+  --color-star: var(--star);
 }
 
 @theme {
@@ -82,11 +100,11 @@
 
   --text-display: clamp(2rem, 9.5cqi, 4.5rem);
   --text-display--line-height: 1.06;
-  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-h1: clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem);
   --text-h1--line-height: 1.1;
-  --text-h2: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+  --text-h2: clamp(1.625rem, 1.2rem + 2vw, 2.5rem);
   --text-h2--line-height: 1.15;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
   --text-h3--line-height: 1.25;
   --text-body: 1.125rem;
   --text-body--line-height: 1.6;
@@ -160,6 +178,20 @@
     align-items: stretch;
     gap: 1.5rem;
     padding-right: 1.5rem;
+  }
+  /* На телефон: обикновен хоризонтален скрол без видима лента; движението идва от Testimonials.tsx. */
+  .marquee[data-manual] {
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    /* Без това мобилният браузър брои цялата лента към ширината на страницата и тя става ~6000px широка. */
+    contain: paint;
+  }
+  .marquee[data-manual]::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee[data-manual] .marquee-track {
+    animation: none;
   }
   .marquee:has(:focus-visible) .marquee-track,
   .marquee[data-paused] .marquee-track {
@@ -302,12 +334,24 @@
   }
 }
 
-/* „Как протича работата“: на широк екран картите залепват под хедъра една върху друга, всяка с 1rem по-ниско от предишната. */
+/* „Как протича работата“: картите залепват една върху друга при скролване, на всеки екран.
+   Карта, която се събира в екрана, залепва под хедъра (всяка с малко по-ниско от предишната).
+   По-висока карта (често на телефон) първо се прочита докрай и залепва чак когато долният ѝ ръб стигне дъното на екрана;
+   височината ѝ (--card-h) се мери в HowIWork.tsx. */
 @layer components {
+  .how-card {
+    position: sticky;
+    top: min(
+      calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1rem + var(--stack, 0) * 0.75rem),
+      calc(100svh - var(--card-h, 0px) - 1rem)
+    );
+  }
   @media (min-width: 64rem) {
     .how-card {
-      position: sticky;
-      top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem + var(--stack, 0) * 1rem);
+      top: min(
+        calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem + var(--stack, 0) * 1rem),
+        calc(100svh - var(--card-h, 0px) - 1.5rem)
+      );
     }
   }
 }

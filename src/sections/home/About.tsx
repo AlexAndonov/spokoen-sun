@@ -70,7 +70,7 @@ export function About() {
 
   return (
     <section id="za-men" aria-labelledby="about-title" className="bg-surface">
-      <div className="gutter mx-auto flex max-w-6xl flex-col gap-12 py-16 md:gap-16 md:py-24">
+      <div className="gutter mx-auto flex max-w-6xl flex-col gap-10 py-12 md:gap-16 md:py-24">
         <div className="grid gap-y-6 md:grid-cols-12 md:grid-rows-[auto_1fr_auto] md:items-start md:gap-x-12 md:gap-y-6">
           <div className="flex min-w-0 flex-col gap-4 md:col-span-7 md:col-start-6 md:row-start-1 md:gap-6 md:self-center lg:self-start">
             <h2 id="about-title" className="text-h2">

@@ -11,6 +11,23 @@ export function Header() {
 
   useEffect(() => setOpen(false), [location])
 
+  // На телефон бутонът в хедъра и този в началото на страницата стоят почти един над друг.
+  // Затова хедърът крие своя, докато бутонът в началото се вижда, и го показва, щом той излезе от екрана.
+  const [heroCtaVisible, setHeroCtaVisible] = useState(false)
+  useEffect(() => {
+    const heroCta = document.querySelector('[data-hero-cta]')
+    if (!heroCta) {
+      setHeroCtaVisible(false)
+      return
+    }
+    const headerH = document.querySelector('header')?.getBoundingClientRect().height ?? 0
+    const observer = new IntersectionObserver(([entry]) => setHeroCtaVisible(entry.isIntersecting), {
+      rootMargin: `-${Math.round(headerH)}px 0px 0px 0px`,
+    })
+    observer.observe(heroCta)
+    return () => observer.disconnect()
+  }, [location.pathname])
+
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -28,7 +45,7 @@ export function Header() {
           aria-label={`${site.brandName} — начало`}
           className="inline-flex min-h-11 shrink-0 items-center no-underline"
         >
-          <img src="/brand/logo-circle.svg" alt="" width={892} height={892} className="size-18 md:size-24" />
+          <img src="/brand/logo-circle.svg" alt="" width={892} height={892} className="size-14 md:size-24" />
         </Link>
 
         <nav aria-label="Основно меню" className="hidden md:block">
@@ -44,7 +61,7 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1">
-          <BookButton placement="header" size="sm" service={service?.slug} className={hasBar ? 'max-md:hidden' : ''} />
+          <BookButton placement="header" size="sm" service={service?.slug} className={hasBar || heroCtaVisible ? 'max-md:hidden' : ''} />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full text-ink md:hidden"
