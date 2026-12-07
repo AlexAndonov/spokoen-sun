@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useMatch } from 'react-router'
-import { getService, navLinks, site } from '../content/site'
+import { Link, useLocation } from 'react-router'
+import { navLinks, site } from '../content/site'
 import { BookButton } from './Cta'
 
 export function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  const service = getService(useMatch('/uslugi/:slug')?.params.slug)
-  const hasBar = service !== undefined
 
   useEffect(() => setOpen(false), [location])
 
@@ -61,7 +59,7 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1">
-          <BookButton placement="header" size="sm" service={service?.slug} className={hasBar || heroCtaVisible ? 'max-md:hidden' : ''} />
+          <BookButton placement="header" size="sm" className={heroCtaVisible ? 'max-md:hidden' : ''} />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full text-ink md:hidden"

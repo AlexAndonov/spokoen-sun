@@ -1,7 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
-import { ServicePage } from './pages/ServicePage'
 import { Privacy } from './pages/Privacy'
 import { NotFound } from './pages/NotFound'
 
@@ -11,7 +10,6 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="uslugi/:slug" element={<ServicePage />} />
           <Route path="poveritelnost" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Route>

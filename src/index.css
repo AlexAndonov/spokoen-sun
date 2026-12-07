@@ -159,10 +159,6 @@
   padding-right: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right, 0px));
 }
 
-@utility soft-italic {
-  font-style: italic;
-}
-
 @layer components {
   .marquee {
     overflow: hidden;
@@ -234,24 +230,6 @@
     }
   }
 
-  .faq::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size 220ms ease-out, content-visibility 220ms allow-discrete;
-  }
-  .faq[open]::details-content {
-    block-size: auto;
-  }
-  .faq-icon {
-    transition: rotate 220ms ease-out;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .faq::details-content,
-    .faq-icon {
-      transition: none;
-    }
-  }
-
   .grain::before {
     content: "";
     position: absolute;
@@ -279,25 +257,6 @@
     transition:
       opacity 500ms ease-out var(--reveal-delay, 0s),
       transform 500ms ease-out var(--reveal-delay, 0s);
-  }
-  /* Съобщенията в примерния чат идват едно след друго, откъм аватара. */
-  .reveal.reveal-bubble {
-    transform: translateY(8px) scale(0.97);
-    transform-origin: bottom left;
-  }
-  .reveal-in.reveal-bubble {
-    transform: none;
-    transition:
-      opacity 300ms var(--ease-out) var(--reveal-delay, 0s),
-      transform 300ms var(--ease-out) var(--reveal-delay, 0s);
-  }
-  /* Нишката в „Често проблемът е по-голям“: всяко парче се изтегля надолу към следващия възел, след като редът се появи. */
-  .thread-row.reveal .thread {
-    clip-path: inset(0 0 100% 0);
-  }
-  .thread-row.reveal-in .thread {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 600ms var(--ease-out) calc(var(--reveal-delay, 0s) + 250ms);
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal {
@@ -356,16 +315,3 @@
   }
 }
 
-@layer components {
-  .book { border-radius: 10px; overflow: hidden; border: 1px solid var(--placeholder-edge); color: var(--text); }
-  .book-page { background: var(--card); }
-  .book-page svg { color: #5D290E; }
-  @media (min-width: 40rem) {
-    .book-page:nth-child(odd) { background: linear-gradient(90deg, var(--card) 82%, var(--surface)); border-right: 1px solid var(--placeholder-edge); }
-    .book-page:nth-child(even) { background: linear-gradient(270deg, var(--card) 82%, var(--surface)); }
-  }
-  @media (min-width: 40rem) and (max-width: 63.99rem) { .book-page:nth-child(n+3) { border-top: 1px solid var(--placeholder-edge); } }
-  @media (max-width: 39.99rem) { .book-page + .book-page { border-top: 1px solid var(--placeholder-edge); } }
-  @media (min-width: 64rem) { .book-page:nth-child(2) { border-right: 1px solid var(--placeholder-edge); } }
-  @media (prefers-color-scheme: dark) { .book-page svg { color: #E9C9A4; } .book-page svg [fill^="#"] { fill-opacity: .25; } }
-}

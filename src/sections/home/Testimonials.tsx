@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { features, testimonials } from '../../content/site'
+import { testimonials } from '../../content/site'
 
 type Item = (typeof testimonials)[number]
 
@@ -207,7 +207,6 @@ export function Testimonials() {
   const groupRef = useRef<HTMLUListElement>(null)
   const secondsPerLoop = testimonials.length * 9
   const manual = useTouchMarquee(marqueeRef, groupRef, secondsPerLoop, paused || open !== null)
-  if (!features.testimonials) return null
 
   return (
     <section id="otzivi" aria-labelledby="testimonials-title" className="border-t border-hairline bg-bg py-12 md:py-24">

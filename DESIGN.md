@@ -190,7 +190,7 @@ A warm neutral pair carries the page and one muted green carries every action.
 
 One centred container (max width 72rem) with a fluid gutter (`clamp(1rem, 4vw, 2.5rem)`, plus safe-area insets). Phones are a single column; from 48rem the home hero uses a 12-column grid (copy in 7, photo in 5) and the guide panel uses 4 and 8. Home sections are separated by a hairline top border and generous vertical padding (3rem on phones, 6rem from medium). "Как протича работата" cards stack on scroll at every width: a card that fits sticks under the header, a taller one sticks once its bottom reaches the screen bottom, and the next card slides over it with a faint upward shadow (it genuinely floats). Three-item groups (services, how it works) sit in three columns from medium and stack on phones.
 
-The sticky header is `--header-h` tall (4rem on phones, 6.5rem from medium) and the page carries a matching `scroll-padding-top` so anchor targets never hide under it. On the home page and on service pages, phones get a fixed bottom booking bar instead of the header button (the hero button is the only one in the first screen); the bar appears when the hero button scrolls away and hides at the final call to action. Every tappable link and control is at least 44px tall.
+The sticky header is `--header-h` tall (4rem on phones, 6.5rem from medium) and the page carries a matching `scroll-padding-top` so anchor targets never hide under it. The site is one page (plus privacy and 404). On phones the header button is hidden while the hero button is on screen and appears once it scrolls away, so the two never stack. Every tappable link and control is at least 44px tall.
 
 ## Elevation & Depth
 
@@ -207,7 +207,7 @@ Gently rounded and calm: 6px on small marks and tags, 10px on cards, inputs, qui
 
 ### Buttons
 - **Shape:** fully rounded pill (9999px)
-- **Primary:** moss fill, white semibold text at 1.0625rem, 3.25rem tall with 1.75rem side padding; the compact variant is 2.75rem tall (header, sticky bar). Never wraps its label.
+- **Primary:** moss fill, white semibold text at 1.0625rem, 3.25rem tall with 1.75rem side padding; the compact variant is 2.75rem tall (header). Never wraps its label.
 - **Hover / Focus:** fill deepens to moss deep on hover; keyboard focus draws a 2px warm-ink ring offset by 3px. The primary button is never animated or delayed.
 - **Secondary:** a plain semibold moss text link ("Answer 4 questions →"). **Tertiary:** small stone text link ("Get the free bedtime guide"). The three never compete in one viewport.
 
@@ -233,9 +233,6 @@ Gently rounded and calm: 6px on small marks and tags, 10px on cards, inputs, qui
 
 ### Sleep Log (signature)
 The site's one ownable device: "Sound familiar?" is a parent's own sleep log. A single column of rows, each a large serif time on the left (moss, tabular figures, small muted am or pm) and the situation in serif on the right, with a hairline above every row and one under the last. Rows run in order through the day and night, from an afternoon nap to a 3:10 am scroll through articles. The sentences carry the meaning; the times only frame them and are not claims. On desktop the section heading stays pinned beside the log. Its rows arrive one after another as they scroll into view.
-
-### FAQ Accordion
-Native details elements. They open with a 220ms ease-out height change and a rotating icon, and snap instantly where unsupported or when reduced motion is requested.
 
 ## Do's and Don'ts
 
