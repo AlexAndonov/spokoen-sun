@@ -127,7 +127,7 @@ function PlanSheet() {
 // Моят подход: първо ежедневната връзка във Viber с телефона, после нагласеният план с листа.
 export function Approach() {
   return (
-    <section aria-labelledby="approach-title" className="overflow-x-clip bg-surface">
+    <section aria-labelledby="approach-title" className="overflow-x-clip bg-bg">
       <div className="gutter mx-auto flex max-w-6xl flex-col pt-12 pb-12 md:pt-24 md:pb-24">
         <h2 id="approach-title" className="text-center text-h1 font-semibold">
           {approach.title}
@@ -171,13 +171,17 @@ export function Approach() {
           <div className="flex flex-col items-start gap-4 md:order-2 md:col-span-6">
             <h3 className={blockTitle}>{approach.plan.title}</h3>
             <p className="max-w-[32em]">{approach.plan.text}</p>
-            <BookButton placement="approach" className="mt-6 max-md:w-full">
+            {/* На компютър бутонът е под текста; на телефон е най-долу, под листа с плана. */}
+            <BookButton placement="approach" className="mt-6 max-md:hidden">
               {bookingLabel}
             </BookButton>
           </div>
           <div className="md:order-1 md:col-span-6">
             <PlanSheet />
           </div>
+          <BookButton placement="approach" className="mt-4 w-full md:hidden">
+            {bookingLabel}
+          </BookButton>
         </div>
       </div>
     </section>

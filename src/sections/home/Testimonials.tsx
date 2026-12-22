@@ -209,7 +209,7 @@ export function Testimonials() {
   const manual = useTouchMarquee(marqueeRef, groupRef, secondsPerLoop, paused || open !== null)
 
   return (
-    <section id="otzivi" aria-labelledby="testimonials-title" className="border-t border-hairline bg-bg py-12 md:py-24">
+    <section id="otzivi" aria-labelledby="testimonials-title" className="border-t border-hairline bg-surface py-12 md:py-24">
       <div className="gutter mx-auto flex max-w-6xl flex-col items-center">
         <h2 id="testimonials-title" className="text-center text-h1 font-semibold">
           Отзиви от родители

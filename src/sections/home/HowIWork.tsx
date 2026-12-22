@@ -146,7 +146,7 @@ function ViberVisual() {
             <span className="ml-auto self-start pt-0.5 text-label text-muted tabular-nums">{d.time}</span>
           </li>
         ))}
-      </ul>
+      </ul>
     </Window>
   )
 }
@@ -178,12 +178,12 @@ function useCardHeights() {
 export function HowIWork() {
   const listRef = useCardHeights()
   return (
-    <section id="kak-rabotya" aria-labelledby="how-title" className="bg-bg">
+    <section id="kak-rabotya" aria-labelledby="how-title" className="bg-surface">
       <div className="gutter mx-auto flex max-w-6xl flex-col py-12 md:py-24">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <h2 id="how-title" className="text-center text-h1 font-semibold">
             {workProcess.title}
-          </h2>
+          </h2>
         </div>
 
         {/* Голямото разстояние между картите държи залепената карта изцяло видима известно време,

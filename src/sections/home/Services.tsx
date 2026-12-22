@@ -49,7 +49,7 @@ function ListTitle({ children }: { children: string }) {
 export function Services() {
   const { main, single } = offers
   return (
-    <section id="uslugi" aria-labelledby="services-title" className="bg-surface">
+    <section id="uslugi" aria-labelledby="services-title" className="bg-bg">
       <div className="gutter mx-auto flex max-w-6xl flex-col gap-8 py-12 md:gap-12 md:py-24">
         <h2 id="services-title" className="text-center text-h1 font-semibold">
           {offers.title}
